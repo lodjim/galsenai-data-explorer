@@ -6,3 +6,4 @@ export type DatasetQualitySummary =
   components["schemas"]["DatasetQualitySummary"]
 export type QualityStatus = components["schemas"]["QualityStatus"]
 export type HealthResponse = components["schemas"]["HealthResponse"]
+export type PlatformStats = components["schemas"]["PlatformStats"]

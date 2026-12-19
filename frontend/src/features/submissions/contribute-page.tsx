@@ -60,7 +60,7 @@ export function ContributePage() {
           </p>
         </div>
 
-        <ol className="grid gap-px border bg-border md:grid-cols-3">
+        <ol className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
           {SUBMISSION_STEPS.map((step) => {
             const Icon = step.icon
 
@@ -72,7 +72,7 @@ export function ContributePage() {
                   </span>
                   <Icon className="size-5 text-primary" aria-hidden="true" />
                 </div>
-                <h2 className="mt-8 text-lg font-semibold tracking-tight">
+                <h2 className="mt-8 font-display text-lg font-semibold tracking-tight">
                   {step.title}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -83,7 +83,7 @@ export function ContributePage() {
           })}
         </ol>
 
-        <div className="mt-6 border bg-card p-5">
+        <div className="mt-6 rounded-lg border bg-card p-5 shadow-hairline">
           <h2 className="text-sm font-semibold">What we look for</h2>
           <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground sm:grid-cols-2">
             {[

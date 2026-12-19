@@ -40,7 +40,7 @@ export function ApiStatus() {
         aria-hidden="true"
         className={cn(
           "size-1.5 rounded-full",
-          isOnline ? "bg-emerald-500" : "bg-destructive",
+          isOnline ? "bg-success" : "bg-destructive",
           healthQuery.isFetching && "animate-pulse motion-reduce:animate-none"
         )}
       />

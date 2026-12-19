@@ -42,3 +42,37 @@ export function formatTaskLabel(task: string): string {
 export function formatModality(modality: string): string {
   return MODALITY_LABELS[modality] ?? modality
 }
+
+const LICENSE_LABELS: Record<string, string> = {
+  "apache-2.0": "Apache 2.0",
+  mit: "MIT",
+  "cc-by-4.0": "CC BY 4.0",
+  "cc-by-sa-4.0": "CC BY-SA 4.0",
+  "cc-by-nc-4.0": "CC BY-NC 4.0",
+  "cc-by-nc-sa-4.0": "CC BY-NC-SA 4.0",
+  "cc0-1.0": "CC0 1.0",
+  openrail: "OpenRAIL",
+  other: "Other",
+  unknown: "Unknown",
+}
+
+export function formatLicense(license: string): string {
+  const normalized = license.trim().toLowerCase()
+
+  return LICENSE_LABELS[normalized] ?? license.trim().toUpperCase()
+}
+
+const dateTimeFormatter = new Intl.DateTimeFormat("en", {
+  dateStyle: "medium",
+  timeStyle: "short",
+})
+
+export function formatDateTime(value: string): string {
+  const date = new Date(value)
+
+  if (Number.isNaN(date.getTime())) {
+    return value
+  }
+
+  return dateTimeFormatter.format(date)
+}

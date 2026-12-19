@@ -4,19 +4,18 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1 border px-2 py-0.5 text-[10px] leading-4 font-semibold tracking-[0.12em] uppercase",
+  "inline-flex w-fit shrink-0 items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[10px] leading-4 font-semibold tracking-[0.1em] uppercase",
   {
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "border-border bg-transparent text-foreground",
-        success:
-          "border-emerald-700/25 bg-emerald-500/10 text-emerald-800 dark:border-emerald-300/25 dark:text-emerald-300",
-        warning:
-          "border-amber-700/25 bg-amber-500/10 text-amber-800 dark:border-amber-300/25 dark:text-amber-300",
-        danger:
-          "border-red-700/25 bg-red-500/10 text-red-800 dark:border-red-300/25 dark:text-red-300",
+        success: "border-success/25 bg-success/10 text-success",
+        warning: "border-warning/25 bg-warning/10 text-warning",
+        danger: "border-destructive/25 bg-destructive/10 text-destructive",
+        info: "border-info/25 bg-info/10 text-info",
+        earth: "border-earth/25 bg-earth/10 text-earth",
         muted: "border-border bg-muted text-muted-foreground",
       },
     },

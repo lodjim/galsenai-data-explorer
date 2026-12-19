@@ -11,7 +11,10 @@ The repository is a monorepo with a Go API, a React SPA, a single OpenAPI 3.1 co
 ├── backend/                 Go 1.24 API module
 │   ├── api/openapi.yaml     Source of truth for the HTTP contract
 │   ├── cmd/api/             API server entrypoint
-│   └── internal/            config, httpapi, health, logging (more packages as features land)
+│   ├── migrations/          goose SQL migrations (PostgreSQL 16)
+│   ├── db/queries/          sqlc query files; db/seed.sql local sample data
+│   ├── internal/            config, httpapi, health, logging, generated db code
+│   └── Makefile             build/test/lint, migrate-*, seed, sqlc, tools
 ├── frontend/                Vite 7 + React 19 + TypeScript strict SPA
 │   ├── src/api/             Generated OpenAPI types + typed openapi-fetch client
 │   ├── src/app/             Router, providers, query client, error boundaries
@@ -21,6 +24,7 @@ The repository is a monorepo with a Go API, a React SPA, a single OpenAPI 3.1 co
 ├── deploy/                  Single-origin deployment notes and future manifests
 └── docs/
     ├── architecture.md      Deep-dive architecture and request-flow diagrams
+    ├── data-model.md        ER diagram, tables, constraints, indexes, seed, sqlc workflow
     └── adr/                 Architecture decision records (ADR-0001 … ADR-0005)
 ```
 
@@ -69,7 +73,25 @@ In local development, Vite on `:5173` serves the SPA and proxies `/api`, `/healt
 
 **Prerequisites:** Go 1.24+, Node.js 22+ and npm 10+ (Docker, `make`, and `golangci-lint` are optional for local development).
 
-### 1. Run the API
+### 1. Start PostgreSQL, migrate, and seed
+
+The schema lives in goose migrations under `backend/migrations/`. Start any PostgreSQL 16 instance and point `DATABASE_URL` at it (the make targets default to `postgres://galsenai:galsenai@localhost:5432/galsenai?sslmode=disable`):
+
+```bash
+docker run -d --name galsenai-pg \
+  -e POSTGRES_USER=galsenai -e POSTGRES_PASSWORD=galsenai -e POSTGRES_DB=galsenai \
+  -p 5432:5432 postgres:16-alpine
+
+cd backend
+make tools                     # installs pinned goose + sqlc into bin/tools
+make migrate-up                # applies migrations 00001..00006
+make seed                      # deterministic local admin, datasets, reviews, submissions
+make migrate-status            # shows applied migrations
+```
+
+Useful database targets: `make migrate-down` (roll back the most recent migration), `make migrate-reset` (roll back all migrations to version 0), and `make sqlc` (regenerate typed Go queries from `db/queries/*.sql`). See [`docs/data-model.md`](docs/data-model.md) for the ER diagram, constraints, indexes, seed credentials, and query workflow.
+
+### 2. Run the API
 
 ```bash
 cd backend
@@ -85,7 +107,7 @@ curl -i http://localhost:8080/readyz
 
 `/readyz` returns `503` when any registered readiness check fails. The current base service ships liveness/readiness probes only; the database pool and feature routes arrive with later tickets.
 
-### 2. Run the SPA
+### 3. Run the SPA
 
 ```bash
 cd frontend
@@ -137,6 +159,11 @@ make test          # go test -race -count=1 ./...
 make lint          # golangci-lint run ./...
 make build         # bin/galsenai-data-explorer-api
 make run           # go run ./cmd/api
+make migrate-up    # apply goose migrations (DATABASE_URL overridable)
+make migrate-down  # roll back one migration; make migrate-reset rolls back all
+make seed          # load db/seed.sql (idempotent)
+make sqlc          # regenerate internal/db from db/queries + migrations
+make tools         # install pinned goose and sqlc into bin/tools
 make docker-build  # multi-stage image, runs as non-root uid 10001
 ```
 

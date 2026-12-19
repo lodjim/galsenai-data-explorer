@@ -78,7 +78,7 @@ export function DatasetPlaceholderPage() {
           })}
         </div>
 
-        <div className="mt-6 flex items-start gap-3 border bg-card p-5 text-sm leading-6 text-muted-foreground">
+        <div className="mt-6 flex items-start gap-3 rounded-lg border bg-card p-5 text-sm leading-6 text-muted-foreground shadow-hairline">
           <Download
             className="mt-0.5 size-4 shrink-0 text-primary"
             aria-hidden="true"

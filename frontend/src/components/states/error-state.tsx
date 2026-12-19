@@ -53,11 +53,11 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col gap-4 border border-destructive/30 bg-destructive/5 p-5 sm:flex-row sm:items-start sm:p-6",
+        "flex flex-col gap-4 rounded-lg border border-destructive/30 bg-destructive/5 p-5 sm:flex-row sm:items-start sm:p-6",
         className
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center border border-destructive/30 bg-background text-destructive">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-destructive/30 bg-background text-destructive">
         <TriangleAlert className="size-5" aria-hidden="true" />
       </span>
 

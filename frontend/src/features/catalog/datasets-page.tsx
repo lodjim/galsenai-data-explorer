@@ -31,7 +31,13 @@ export function DatasetsPage() {
         description="Browse open speech, text, and translation datasets for West African languages. Every entry carries its license, source, and community review coverage."
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
+      <section
+        aria-labelledby="catalog-results-heading"
+        className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12"
+      >
+        <h2 id="catalog-results-heading" className="sr-only">
+          Catalog results
+        </h2>
         {datasetsQuery.isPending && <DatasetGridSkeleton />}
 
         {datasetsQuery.isError && (
