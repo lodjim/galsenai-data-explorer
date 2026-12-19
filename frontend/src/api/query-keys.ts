@@ -7,5 +7,9 @@ export const queryKeys = {
     facets: () => ["datasets", "facets"] as const,
     detail: (namespace: string, name: string) =>
       ["datasets", "detail", namespace, name] as const,
+    splits: (namespace: string, name: string) =>
+      ["datasets", "splits", namespace, name] as const,
+    rows: (namespace: string, name: string, params: object) =>
+      ["datasets", "rows", namespace, name, params] as const,
   },
 } as const

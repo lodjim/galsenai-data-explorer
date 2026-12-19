@@ -312,11 +312,11 @@ export function DatasetsPage() {
                     <button
                       type="button"
                       onClick={() => update(chip.remove)}
+                      aria-label={`Remove filter: ${chip.label}`}
                       className="inline-flex h-7 items-center gap-1.5 rounded-sm border bg-secondary px-2.5 text-xs font-medium text-secondary-foreground transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none"
                     >
                       {chip.label}
                       <X className="size-3" aria-hidden="true" />
-                      <span className="sr-only">Remove filter</span>
                     </button>
                   </li>
                 ))}

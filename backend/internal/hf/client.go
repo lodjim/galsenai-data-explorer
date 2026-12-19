@@ -297,6 +297,17 @@ func (c *HTTPClient) GetRows(ctx context.Context, repo, config, split string, of
 
 // FilterRows fetches rows matching a datasets-server SQL-like where clause.
 func (c *HTTPClient) FilterRows(ctx context.Context, repo, config, split, where string, offset, length int) (RowsResponse, error) {
+	if strings.TrimSpace(where) == "" {
+		return RowsResponse{}, invalidArgument("filter_rows", "where must be between 1 and 1000 characters")
+	}
+	return c.FilterRowsOrdered(ctx, repo, config, split, where, "", offset, length)
+}
+
+// FilterRowsOrdered fetches rows matching an optional where clause, ordered by
+// an optional orderby clause. At least one of where and orderby is required.
+// Callers must pass clauses they have already validated; the datasets-server
+// interprets them as DuckDB SQL fragments.
+func (c *HTTPClient) FilterRowsOrdered(ctx context.Context, repo, config, split, where, orderby string, offset, length int) (RowsResponse, error) {
 	const op = "filter_rows"
 	if err := validateSplitSelector(op, repo, config, split); err != nil {
 		return RowsResponse{}, err
@@ -305,11 +316,20 @@ func (c *HTTPClient) FilterRows(ctx context.Context, repo, config, split, where 
 		return RowsResponse{}, err
 	}
 	trimmedWhere := strings.TrimSpace(where)
-	if trimmedWhere == "" || len(trimmedWhere) > 1000 {
-		return RowsResponse{}, invalidArgument(op, "where must be between 1 and 1000 characters")
+	trimmedOrder := strings.TrimSpace(orderby)
+	if trimmedWhere == "" && trimmedOrder == "" {
+		return RowsResponse{}, invalidArgument(op, "where or orderby is required")
+	}
+	if len(trimmedWhere) > 1000 || len(trimmedOrder) > 200 {
+		return RowsResponse{}, invalidArgument(op, "where must be at most 1000 characters and orderby at most 200")
 	}
 	query := splitQuery(repo, config, split)
-	query.Set("where", trimmedWhere)
+	if trimmedWhere != "" {
+		query.Set("where", trimmedWhere)
+	}
+	if trimmedOrder != "" {
+		query.Set("orderby", trimmedOrder)
+	}
 	query.Set("offset", strconv.Itoa(offset))
 	query.Set("length", strconv.Itoa(length))
 	target := c.serverEndpoint("filter", query)
