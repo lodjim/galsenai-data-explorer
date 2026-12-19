@@ -34,3 +34,21 @@ describe("format helpers", () => {
     expect(formatDateTime("2026-01-02T03:04:05Z")).toMatch(/2026/)
   })
 })
+
+describe("byte, date, and size helpers", () => {
+  it("formats bytes with SI units", async () => {
+    const { formatBytes } = await import("./format")
+    expect(formatBytes(null)).toBe("—")
+    expect(formatBytes(512)).toBe("512 B")
+    expect(formatBytes(1_200)).toBe("1.2 KB")
+    expect(formatBytes(4_750_458_731)).toBe("4.8 GB")
+    expect(formatBytes(475_541_653)).toBe("476 MB")
+  })
+
+  it("formats dates and size categories", async () => {
+    const { formatDate, formatSizeCategory } = await import("./format")
+    expect(formatDate(null)).toBe("—")
+    expect(formatDate("2026-03-01T12:00:00Z")).toMatch(/2026/)
+    expect(formatSizeCategory("10k_100k")).toBe("10K–100K rows")
+  })
+})

@@ -131,6 +131,7 @@ type DownloadEvent struct {
 	FilePath  pgtype.Text        `json:"file_path"`
 	Bytes     pgtype.Int8        `json:"bytes"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	IpHash    pgtype.Text        `json:"ip_hash"`
 }
 
 type Language struct {

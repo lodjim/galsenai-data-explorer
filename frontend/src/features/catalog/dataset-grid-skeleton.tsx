@@ -1,15 +1,20 @@
 import { Skeleton } from "@/components/ui/skeleton"
+import { cn } from "@/lib/utils"
 
 interface DatasetGridSkeletonProps {
   count?: number
+  className?: string
 }
 
-export function DatasetGridSkeleton({ count = 6 }: DatasetGridSkeletonProps) {
+export function DatasetGridSkeleton({
+  count = 6,
+  className,
+}: DatasetGridSkeletonProps) {
   const placeholders = Array.from({ length: count }, (_, index) => index)
 
   return (
     <div
-      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}
       aria-busy="true"
       aria-label="Loading datasets"
     >
