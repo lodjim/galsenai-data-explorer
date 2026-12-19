@@ -13,15 +13,51 @@ SELECT
     (SELECT count(DISTINCT user_id) FROM review_votes WHERE voided_at IS NULL)::bigint AS total_contributors,
     (SELECT max(last_synced_at) FROM datasets)::timestamptz AS last_sync_at;
 
+-- Public catalog search. Text search matches word prefixes (prefix_query,
+-- for example 'wolof:* & tts:*') or a substring (search_like, already
+-- escaped and wrapped in %). Array filters match any of the given values; the
+-- different filters combine with AND.
 -- name: ListPublicDatasets :many
-SELECT d.*
+SELECT
+    d.id,
+    d.namespace,
+    d.name,
+    d.description,
+    d.task_categories,
+    d.languages,
+    d.modalities,
+    d.license,
+    d.size_category,
+    d.size_bytes,
+    d.downloads,
+    d.likes,
+    d.featured,
+    d.source,
+    d.review_kind,
+    d.last_modified,
+    d.updated_at,
+    (SELECT coalesce(sum(ds.num_examples), 0)
+       FROM dataset_splits ds
+       JOIN dataset_configs dc ON dc.id = ds.config_id
+      WHERE dc.dataset_id = d.id)::bigint AS split_rows,
+    q.status AS quality_status,
+    q.reviewed_rows AS quality_reviewed_rows,
+    q.total_rows AS quality_total_rows,
+    q.coverage AS quality_coverage,
+    q.approval_rate AS quality_approval_rate,
+    q.wilson_lower_bound AS quality_wilson_lower_bound,
+    q.votes_good AS quality_votes_good,
+    q.votes_bad AS quality_votes_bad,
+    q.votes_unsure AS quality_votes_unsure,
+    q.updated_at AS quality_updated_at
 FROM datasets d
+LEFT JOIN dataset_quality q ON q.dataset_id = d.id
 WHERE NOT d.hidden
   AND (
     sqlc.narg(search)::text IS NULL
-    OR d.search_vector @@ websearch_to_tsquery('simple', sqlc.narg(search))
-    OR d.name ILIKE '%' || sqlc.narg(search) || '%'
-    OR d.description ILIKE '%' || sqlc.narg(search) || '%'
+    OR (sqlc.narg(prefix_query)::text IS NOT NULL AND d.search_vector @@ to_tsquery('simple', sqlc.narg(prefix_query)::text))
+    OR (d.namespace || '/' || d.name) ILIKE sqlc.narg(search_like)::text ESCAPE '\'
+    OR d.description ILIKE sqlc.narg(search_like)::text ESCAPE '\'
   )
   AND (
     sqlc.narg(languages)::text[] IS NULL
@@ -36,8 +72,8 @@ WHERE NOT d.hidden
     OR d.modalities && sqlc.narg(modalities)::text[]
   )
   AND (
-    sqlc.narg(license)::text IS NULL
-    OR d.license = sqlc.narg(license)
+    sqlc.narg(licenses)::text[] IS NULL
+    OR lower(d.license) = ANY (sqlc.narg(licenses)::text[])
   )
   AND (
     sqlc.narg(size_category)::text IS NULL
@@ -54,8 +90,10 @@ WHERE NOT d.hidden
 ORDER BY
     CASE WHEN sqlc.arg(sort)::text = 'downloads' THEN d.downloads END DESC NULLS LAST,
     CASE WHEN sqlc.arg(sort)::text = 'likes' THEN d.likes END DESC NULLS LAST,
-    CASE WHEN sqlc.arg(sort)::text = 'name' THEN d.name END ASC NULLS LAST,
-    d.updated_at DESC
+    CASE WHEN sqlc.arg(sort)::text = 'name' THEN lower(d.name) END ASC NULLS LAST,
+    CASE WHEN sqlc.arg(sort)::text = 'updated' THEN coalesce(d.last_modified, d.updated_at) END DESC NULLS LAST,
+    d.namespace ASC,
+    d.name ASC
 LIMIT sqlc.arg(limit_count) OFFSET sqlc.arg(offset_count);
 
 -- name: CountPublicDatasets :one
@@ -64,9 +102,9 @@ FROM datasets d
 WHERE NOT d.hidden
   AND (
     sqlc.narg(search)::text IS NULL
-    OR d.search_vector @@ websearch_to_tsquery('simple', sqlc.narg(search))
-    OR d.name ILIKE '%' || sqlc.narg(search) || '%'
-    OR d.description ILIKE '%' || sqlc.narg(search) || '%'
+    OR (sqlc.narg(prefix_query)::text IS NOT NULL AND d.search_vector @@ to_tsquery('simple', sqlc.narg(prefix_query)::text))
+    OR (d.namespace || '/' || d.name) ILIKE sqlc.narg(search_like)::text ESCAPE '\'
+    OR d.description ILIKE sqlc.narg(search_like)::text ESCAPE '\'
   )
   AND (
     sqlc.narg(languages)::text[] IS NULL
@@ -81,8 +119,8 @@ WHERE NOT d.hidden
     OR d.modalities && sqlc.narg(modalities)::text[]
   )
   AND (
-    sqlc.narg(license)::text IS NULL
-    OR d.license = sqlc.narg(license)
+    sqlc.narg(licenses)::text[] IS NULL
+    OR lower(d.license) = ANY (sqlc.narg(licenses)::text[])
   )
   AND (
     sqlc.narg(size_category)::text IS NULL
@@ -171,22 +209,69 @@ RETURNING *;
 
 -- name: ListLanguageFacets :many
 SELECT
-    l.code AS value,
-    l.name AS label,
+    lang_code::text AS value,
+    coalesce(l.name, '')::text AS label,
     count(*)::bigint AS count
 FROM datasets d
 CROSS JOIN LATERAL unnest(d.languages) AS lang_code
-JOIN languages l ON l.code = lang_code
+LEFT JOIN languages l ON l.code = lang_code
 WHERE NOT d.hidden
-GROUP BY l.code, l.name
-ORDER BY count DESC, l.name ASC;
+GROUP BY lang_code, l.name
+ORDER BY count DESC, lang_code ASC;
+
+-- name: ListTaskFacets :many
+SELECT task::text AS value, count(*)::bigint AS count
+FROM datasets d
+CROSS JOIN LATERAL unnest(d.task_categories) AS task
+WHERE NOT d.hidden
+GROUP BY task
+ORDER BY count DESC, task ASC;
+
+-- name: ListModalityFacets :many
+SELECT modality::text AS value, count(*)::bigint AS count
+FROM datasets d
+CROSS JOIN LATERAL unnest(d.modalities) AS modality
+WHERE NOT d.hidden
+GROUP BY modality
+ORDER BY count DESC, modality ASC;
 
 -- name: ListLicenseFacets :many
-SELECT license AS value, count(*)::bigint AS count
+SELECT lower(license)::text AS value, count(*)::bigint AS count
 FROM datasets
 WHERE NOT hidden
-GROUP BY license
-ORDER BY count DESC, license ASC;
+GROUP BY lower(license)
+ORDER BY count DESC, lower(license) ASC;
+
+-- name: ListSizeFacets :many
+SELECT size_category AS value, count(*)::bigint AS count
+FROM datasets
+WHERE NOT hidden
+GROUP BY size_category
+ORDER BY size_category;
+
+-- name: ListSourceFacets :many
+SELECT source AS value, count(*)::bigint AS count
+FROM datasets
+WHERE NOT hidden
+GROUP BY source
+ORDER BY count DESC, source ASC;
+
+-- name: ListLanguagesByCodes :many
+SELECT code, name
+FROM languages
+WHERE code = ANY (sqlc.arg(codes)::text[]);
+
+-- name: ListPublicDatasetFiles :many
+SELECT path, size_bytes, lfs
+FROM dataset_files
+WHERE dataset_id = $1
+ORDER BY path;
+
+-- name: GetPublicDatasetFile :one
+SELECT f.path, f.size_bytes
+FROM dataset_files f
+JOIN datasets d ON d.id = f.dataset_id
+WHERE d.id = $1 AND NOT d.hidden AND f.path = $2;
 
 -- name: ListDatasetConfigs :many
 SELECT *

@@ -382,9 +382,9 @@ func (q *Queries) ListUserContributionEvents(ctx context.Context, userID uuid.UU
 }
 
 const recordDownloadEvent = `-- name: RecordDownloadEvent :one
-INSERT INTO download_events (dataset_id, user_id, config, split, file_path, bytes)
-VALUES ($1, $2, $3, $4, $5, $6)
-RETURNING id, dataset_id, user_id, config, split, file_path, bytes, created_at
+INSERT INTO download_events (dataset_id, user_id, config, split, file_path, bytes, ip_hash)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
+RETURNING id, dataset_id, user_id, config, split, file_path, bytes, created_at, ip_hash
 `
 
 type RecordDownloadEventParams struct {
@@ -394,6 +394,7 @@ type RecordDownloadEventParams struct {
 	Split     pgtype.Text `json:"split"`
 	FilePath  pgtype.Text `json:"file_path"`
 	Bytes     pgtype.Int8 `json:"bytes"`
+	IpHash    pgtype.Text `json:"ip_hash"`
 }
 
 func (q *Queries) RecordDownloadEvent(ctx context.Context, arg RecordDownloadEventParams) (DownloadEvent, error) {
@@ -404,6 +405,7 @@ func (q *Queries) RecordDownloadEvent(ctx context.Context, arg RecordDownloadEve
 		arg.Split,
 		arg.FilePath,
 		arg.Bytes,
+		arg.IpHash,
 	)
 	var i DownloadEvent
 	err := row.Scan(
@@ -415,6 +417,7 @@ func (q *Queries) RecordDownloadEvent(ctx context.Context, arg RecordDownloadEve
 		&i.FilePath,
 		&i.Bytes,
 		&i.CreatedAt,
+		&i.IpHash,
 	)
 	return i, err
 }

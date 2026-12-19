@@ -56,6 +56,8 @@ type Config struct {
 	LogLevel       slog.Level
 	HF             HFConfig
 	Sync           SyncConfig
+	// IPHashKey keys the HMAC stored instead of client IPs (download events).
+	IPHashKey string
 }
 
 // Load reads API configuration from the process environment.
@@ -159,6 +161,11 @@ func build(lookup lookupFunc, worker bool) (Config, error) {
 		HubBaseURL:    strings.TrimRight(hubBase, "/"),
 		ServerBaseURL: strings.TrimRight(serverBase, "/"),
 		Timeout:       parseDuration(lookup, "HF_TIMEOUT", 10*time.Second, &problems),
+	}
+
+	cfg.IPHashKey = value(lookup, "IP_HASH_KEY", "")
+	if cfg.IPHashKey != "" && len(cfg.IPHashKey) < 32 {
+		problems = append(problems, "IP_HASH_KEY must be at least 32 characters")
 	}
 
 	cfg.Sync = SyncConfig{

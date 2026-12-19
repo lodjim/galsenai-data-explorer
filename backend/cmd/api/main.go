@@ -14,6 +14,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/galsenai/galsenai-data-explorer/backend/internal/catalog"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/catalogsync"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/config"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/db"
@@ -93,8 +94,20 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("configure catalog sync: %w", err)
 		}
+		catalogService, err := catalog.New(catalog.Config{
+			Queries:   queries,
+			Logger:    logger,
+			IPHashKey: cfg.IPHashKey,
+		})
+		if err != nil {
+			return fmt.Errorf("configure catalog: %w", err)
+		}
+		if cfg.IPHashKey == "" {
+			logger.Warn("IP_HASH_KEY is not set; download IP hashes use a random per-process key")
+		}
 		routerOpts.AdminSessions = httpapi.NewDBAdminSessionStore(queries)
 		routerOpts.Sync = syncService
+		routerOpts.Catalog = catalogService
 	}
 
 	handler := httpapi.NewRouter(routerOpts)

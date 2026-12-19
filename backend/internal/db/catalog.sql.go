@@ -18,46 +18,48 @@ FROM datasets d
 WHERE NOT d.hidden
   AND (
     $1::text IS NULL
-    OR d.search_vector @@ websearch_to_tsquery('simple', $1)
-    OR d.name ILIKE '%' || $1 || '%'
-    OR d.description ILIKE '%' || $1 || '%'
-  )
-  AND (
-    $2::text[] IS NULL
-    OR d.languages && $2::text[]
-  )
-  AND (
-    $3::text[] IS NULL
-    OR d.task_categories && $3::text[]
+    OR ($2::text IS NOT NULL AND d.search_vector @@ to_tsquery('simple', $2::text))
+    OR (d.namespace || '/' || d.name) ILIKE $3::text ESCAPE '\'
+    OR d.description ILIKE $3::text ESCAPE '\'
   )
   AND (
     $4::text[] IS NULL
-    OR d.modalities && $4::text[]
+    OR d.languages && $4::text[]
   )
   AND (
-    $5::text IS NULL
-    OR d.license = $5
+    $5::text[] IS NULL
+    OR d.task_categories && $5::text[]
   )
   AND (
-    $6::text IS NULL
-    OR d.size_category = $6
+    $6::text[] IS NULL
+    OR d.modalities && $6::text[]
   )
   AND (
-    $7::text IS NULL
-    OR d.source = $7
+    $7::text[] IS NULL
+    OR lower(d.license) = ANY ($7::text[])
   )
   AND (
-    $8::boolean IS NULL
-    OR d.featured = $8
+    $8::text IS NULL
+    OR d.size_category = $8
+  )
+  AND (
+    $9::text IS NULL
+    OR d.source = $9
+  )
+  AND (
+    $10::boolean IS NULL
+    OR d.featured = $10
   )
 `
 
 type CountPublicDatasetsParams struct {
 	Search         pgtype.Text `json:"search"`
+	PrefixQuery    pgtype.Text `json:"prefix_query"`
+	SearchLike     pgtype.Text `json:"search_like"`
 	Languages      []string    `json:"languages"`
 	TaskCategories []string    `json:"task_categories"`
 	Modalities     []string    `json:"modalities"`
-	License        pgtype.Text `json:"license"`
+	Licenses       []string    `json:"licenses"`
 	SizeCategory   pgtype.Text `json:"size_category"`
 	Source         pgtype.Text `json:"source"`
 	Featured       pgtype.Bool `json:"featured"`
@@ -66,10 +68,12 @@ type CountPublicDatasetsParams struct {
 func (q *Queries) CountPublicDatasets(ctx context.Context, arg CountPublicDatasetsParams) (int64, error) {
 	row := q.db.QueryRow(ctx, countPublicDatasets,
 		arg.Search,
+		arg.PrefixQuery,
+		arg.SearchLike,
 		arg.Languages,
 		arg.TaskCategories,
 		arg.Modalities,
-		arg.License,
+		arg.Licenses,
 		arg.SizeCategory,
 		arg.Source,
 		arg.Featured,
@@ -239,6 +243,30 @@ func (q *Queries) GetPlatformStats(ctx context.Context) (GetPlatformStatsRow, er
 	return i, err
 }
 
+const getPublicDatasetFile = `-- name: GetPublicDatasetFile :one
+SELECT f.path, f.size_bytes
+FROM dataset_files f
+JOIN datasets d ON d.id = f.dataset_id
+WHERE d.id = $1 AND NOT d.hidden AND f.path = $2
+`
+
+type GetPublicDatasetFileParams struct {
+	ID   uuid.UUID `json:"id"`
+	Path string    `json:"path"`
+}
+
+type GetPublicDatasetFileRow struct {
+	Path      string `json:"path"`
+	SizeBytes int64  `json:"size_bytes"`
+}
+
+func (q *Queries) GetPublicDatasetFile(ctx context.Context, arg GetPublicDatasetFileParams) (GetPublicDatasetFileRow, error) {
+	row := q.db.QueryRow(ctx, getPublicDatasetFile, arg.ID, arg.Path)
+	var i GetPublicDatasetFileRow
+	err := row.Scan(&i.Path, &i.SizeBytes)
+	return i, err
+}
+
 const listDatasetConfigs = `-- name: ListDatasetConfigs :many
 SELECT id, dataset_id, name, features, created_at, updated_at
 FROM dataset_configs
@@ -371,15 +399,15 @@ func (q *Queries) ListFeaturedDatasets(ctx context.Context, limitCount int32) ([
 
 const listLanguageFacets = `-- name: ListLanguageFacets :many
 SELECT
-    l.code AS value,
-    l.name AS label,
+    lang_code::text AS value,
+    coalesce(l.name, '')::text AS label,
     count(*)::bigint AS count
 FROM datasets d
 CROSS JOIN LATERAL unnest(d.languages) AS lang_code
-JOIN languages l ON l.code = lang_code
+LEFT JOIN languages l ON l.code = lang_code
 WHERE NOT d.hidden
-GROUP BY l.code, l.name
-ORDER BY count DESC, l.name ASC
+GROUP BY lang_code, l.name
+ORDER BY count DESC, lang_code ASC
 `
 
 type ListLanguageFacetsRow struct {
@@ -408,12 +436,43 @@ func (q *Queries) ListLanguageFacets(ctx context.Context) ([]ListLanguageFacetsR
 	return items, nil
 }
 
+const listLanguagesByCodes = `-- name: ListLanguagesByCodes :many
+SELECT code, name
+FROM languages
+WHERE code = ANY ($1::text[])
+`
+
+type ListLanguagesByCodesRow struct {
+	Code string `json:"code"`
+	Name string `json:"name"`
+}
+
+func (q *Queries) ListLanguagesByCodes(ctx context.Context, codes []string) ([]ListLanguagesByCodesRow, error) {
+	rows, err := q.db.Query(ctx, listLanguagesByCodes, codes)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListLanguagesByCodesRow{}
+	for rows.Next() {
+		var i ListLanguagesByCodesRow
+		if err := rows.Scan(&i.Code, &i.Name); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLicenseFacets = `-- name: ListLicenseFacets :many
-SELECT license AS value, count(*)::bigint AS count
+SELECT lower(license)::text AS value, count(*)::bigint AS count
 FROM datasets
 WHERE NOT hidden
-GROUP BY license
-ORDER BY count DESC, license ASC
+GROUP BY lower(license)
+ORDER BY count DESC, lower(license) ASC
 `
 
 type ListLicenseFacetsRow struct {
@@ -441,58 +500,161 @@ func (q *Queries) ListLicenseFacets(ctx context.Context) ([]ListLicenseFacetsRow
 	return items, nil
 }
 
-const listPublicDatasets = `-- name: ListPublicDatasets :many
-SELECT d.id, d.namespace, d.name, d.description, d.task_categories, d.languages, d.modalities, d.license, d.size_category, d.size_bytes, d.downloads, d.likes, d.featured, d.hidden, d.source, d.review_kind, d.review_config, d.auto_review_kind, d.auto_review_config, d.review_override, d.readme_markdown, d.readme_html, d.citation, d.tags, d.revision, d.last_modified, d.catalog_updated_at, d.last_synced_at, d.created_at, d.updated_at, d.search_vector
+const listModalityFacets = `-- name: ListModalityFacets :many
+SELECT modality::text AS value, count(*)::bigint AS count
 FROM datasets d
+CROSS JOIN LATERAL unnest(d.modalities) AS modality
+WHERE NOT d.hidden
+GROUP BY modality
+ORDER BY count DESC, modality ASC
+`
+
+type ListModalityFacetsRow struct {
+	Value string `json:"value"`
+	Count int64  `json:"count"`
+}
+
+func (q *Queries) ListModalityFacets(ctx context.Context) ([]ListModalityFacetsRow, error) {
+	rows, err := q.db.Query(ctx, listModalityFacets)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListModalityFacetsRow{}
+	for rows.Next() {
+		var i ListModalityFacetsRow
+		if err := rows.Scan(&i.Value, &i.Count); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPublicDatasetFiles = `-- name: ListPublicDatasetFiles :many
+SELECT path, size_bytes, lfs
+FROM dataset_files
+WHERE dataset_id = $1
+ORDER BY path
+`
+
+type ListPublicDatasetFilesRow struct {
+	Path      string `json:"path"`
+	SizeBytes int64  `json:"size_bytes"`
+	Lfs       bool   `json:"lfs"`
+}
+
+func (q *Queries) ListPublicDatasetFiles(ctx context.Context, datasetID uuid.UUID) ([]ListPublicDatasetFilesRow, error) {
+	rows, err := q.db.Query(ctx, listPublicDatasetFiles, datasetID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListPublicDatasetFilesRow{}
+	for rows.Next() {
+		var i ListPublicDatasetFilesRow
+		if err := rows.Scan(&i.Path, &i.SizeBytes, &i.Lfs); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPublicDatasets = `-- name: ListPublicDatasets :many
+SELECT
+    d.id,
+    d.namespace,
+    d.name,
+    d.description,
+    d.task_categories,
+    d.languages,
+    d.modalities,
+    d.license,
+    d.size_category,
+    d.size_bytes,
+    d.downloads,
+    d.likes,
+    d.featured,
+    d.source,
+    d.review_kind,
+    d.last_modified,
+    d.updated_at,
+    (SELECT coalesce(sum(ds.num_examples), 0)
+       FROM dataset_splits ds
+       JOIN dataset_configs dc ON dc.id = ds.config_id
+      WHERE dc.dataset_id = d.id)::bigint AS split_rows,
+    q.status AS quality_status,
+    q.reviewed_rows AS quality_reviewed_rows,
+    q.total_rows AS quality_total_rows,
+    q.coverage AS quality_coverage,
+    q.approval_rate AS quality_approval_rate,
+    q.wilson_lower_bound AS quality_wilson_lower_bound,
+    q.votes_good AS quality_votes_good,
+    q.votes_bad AS quality_votes_bad,
+    q.votes_unsure AS quality_votes_unsure,
+    q.updated_at AS quality_updated_at
+FROM datasets d
+LEFT JOIN dataset_quality q ON q.dataset_id = d.id
 WHERE NOT d.hidden
   AND (
     $1::text IS NULL
-    OR d.search_vector @@ websearch_to_tsquery('simple', $1)
-    OR d.name ILIKE '%' || $1 || '%'
-    OR d.description ILIKE '%' || $1 || '%'
-  )
-  AND (
-    $2::text[] IS NULL
-    OR d.languages && $2::text[]
-  )
-  AND (
-    $3::text[] IS NULL
-    OR d.task_categories && $3::text[]
+    OR ($2::text IS NOT NULL AND d.search_vector @@ to_tsquery('simple', $2::text))
+    OR (d.namespace || '/' || d.name) ILIKE $3::text ESCAPE '\'
+    OR d.description ILIKE $3::text ESCAPE '\'
   )
   AND (
     $4::text[] IS NULL
-    OR d.modalities && $4::text[]
+    OR d.languages && $4::text[]
   )
   AND (
-    $5::text IS NULL
-    OR d.license = $5
+    $5::text[] IS NULL
+    OR d.task_categories && $5::text[]
   )
   AND (
-    $6::text IS NULL
-    OR d.size_category = $6
+    $6::text[] IS NULL
+    OR d.modalities && $6::text[]
   )
   AND (
-    $7::text IS NULL
-    OR d.source = $7
+    $7::text[] IS NULL
+    OR lower(d.license) = ANY ($7::text[])
   )
   AND (
-    $8::boolean IS NULL
-    OR d.featured = $8
+    $8::text IS NULL
+    OR d.size_category = $8
+  )
+  AND (
+    $9::text IS NULL
+    OR d.source = $9
+  )
+  AND (
+    $10::boolean IS NULL
+    OR d.featured = $10
   )
 ORDER BY
-    CASE WHEN $9::text = 'downloads' THEN d.downloads END DESC NULLS LAST,
-    CASE WHEN $9::text = 'likes' THEN d.likes END DESC NULLS LAST,
-    CASE WHEN $9::text = 'name' THEN d.name END ASC NULLS LAST,
-    d.updated_at DESC
-LIMIT $11 OFFSET $10
+    CASE WHEN $11::text = 'downloads' THEN d.downloads END DESC NULLS LAST,
+    CASE WHEN $11::text = 'likes' THEN d.likes END DESC NULLS LAST,
+    CASE WHEN $11::text = 'name' THEN lower(d.name) END ASC NULLS LAST,
+    CASE WHEN $11::text = 'updated' THEN coalesce(d.last_modified, d.updated_at) END DESC NULLS LAST,
+    d.namespace ASC,
+    d.name ASC
+LIMIT $13 OFFSET $12
 `
 
 type ListPublicDatasetsParams struct {
 	Search         pgtype.Text `json:"search"`
+	PrefixQuery    pgtype.Text `json:"prefix_query"`
+	SearchLike     pgtype.Text `json:"search_like"`
 	Languages      []string    `json:"languages"`
 	TaskCategories []string    `json:"task_categories"`
 	Modalities     []string    `json:"modalities"`
-	License        pgtype.Text `json:"license"`
+	Licenses       []string    `json:"licenses"`
 	SizeCategory   pgtype.Text `json:"size_category"`
 	Source         pgtype.Text `json:"source"`
 	Featured       pgtype.Bool `json:"featured"`
@@ -501,13 +663,50 @@ type ListPublicDatasetsParams struct {
 	LimitCount     int32       `json:"limit_count"`
 }
 
-func (q *Queries) ListPublicDatasets(ctx context.Context, arg ListPublicDatasetsParams) ([]Dataset, error) {
+type ListPublicDatasetsRow struct {
+	ID                      uuid.UUID          `json:"id"`
+	Namespace               string             `json:"namespace"`
+	Name                    string             `json:"name"`
+	Description             pgtype.Text        `json:"description"`
+	TaskCategories          []string           `json:"task_categories"`
+	Languages               []string           `json:"languages"`
+	Modalities              []string           `json:"modalities"`
+	License                 string             `json:"license"`
+	SizeCategory            string             `json:"size_category"`
+	SizeBytes               pgtype.Int8        `json:"size_bytes"`
+	Downloads               int64              `json:"downloads"`
+	Likes                   int64              `json:"likes"`
+	Featured                bool               `json:"featured"`
+	Source                  string             `json:"source"`
+	ReviewKind              string             `json:"review_kind"`
+	LastModified            pgtype.Timestamptz `json:"last_modified"`
+	UpdatedAt               pgtype.Timestamptz `json:"updated_at"`
+	SplitRows               int64              `json:"split_rows"`
+	QualityStatus           pgtype.Text        `json:"quality_status"`
+	QualityReviewedRows     pgtype.Int8        `json:"quality_reviewed_rows"`
+	QualityTotalRows        pgtype.Int8        `json:"quality_total_rows"`
+	QualityCoverage         pgtype.Float8      `json:"quality_coverage"`
+	QualityApprovalRate     pgtype.Float8      `json:"quality_approval_rate"`
+	QualityWilsonLowerBound pgtype.Float8      `json:"quality_wilson_lower_bound"`
+	QualityVotesGood        pgtype.Int8        `json:"quality_votes_good"`
+	QualityVotesBad         pgtype.Int8        `json:"quality_votes_bad"`
+	QualityVotesUnsure      pgtype.Int8        `json:"quality_votes_unsure"`
+	QualityUpdatedAt        pgtype.Timestamptz `json:"quality_updated_at"`
+}
+
+// Public catalog search. Text search matches word prefixes (prefix_query,
+// for example 'wolof:* & tts:*') or a substring (search_like, already
+// escaped and wrapped in %). Array filters match any of the given values; the
+// different filters combine with AND.
+func (q *Queries) ListPublicDatasets(ctx context.Context, arg ListPublicDatasetsParams) ([]ListPublicDatasetsRow, error) {
 	rows, err := q.db.Query(ctx, listPublicDatasets,
 		arg.Search,
+		arg.PrefixQuery,
+		arg.SearchLike,
 		arg.Languages,
 		arg.TaskCategories,
 		arg.Modalities,
-		arg.License,
+		arg.Licenses,
 		arg.SizeCategory,
 		arg.Source,
 		arg.Featured,
@@ -519,9 +718,9 @@ func (q *Queries) ListPublicDatasets(ctx context.Context, arg ListPublicDatasets
 		return nil, err
 	}
 	defer rows.Close()
-	items := []Dataset{}
+	items := []ListPublicDatasetsRow{}
 	for rows.Next() {
-		var i Dataset
+		var i ListPublicDatasetsRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.Namespace,
@@ -536,25 +735,122 @@ func (q *Queries) ListPublicDatasets(ctx context.Context, arg ListPublicDatasets
 			&i.Downloads,
 			&i.Likes,
 			&i.Featured,
-			&i.Hidden,
 			&i.Source,
 			&i.ReviewKind,
-			&i.ReviewConfig,
-			&i.AutoReviewKind,
-			&i.AutoReviewConfig,
-			&i.ReviewOverride,
-			&i.ReadmeMarkdown,
-			&i.ReadmeHtml,
-			&i.Citation,
-			&i.Tags,
-			&i.Revision,
 			&i.LastModified,
-			&i.CatalogUpdatedAt,
-			&i.LastSyncedAt,
-			&i.CreatedAt,
 			&i.UpdatedAt,
-			&i.SearchVector,
+			&i.SplitRows,
+			&i.QualityStatus,
+			&i.QualityReviewedRows,
+			&i.QualityTotalRows,
+			&i.QualityCoverage,
+			&i.QualityApprovalRate,
+			&i.QualityWilsonLowerBound,
+			&i.QualityVotesGood,
+			&i.QualityVotesBad,
+			&i.QualityVotesUnsure,
+			&i.QualityUpdatedAt,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listSizeFacets = `-- name: ListSizeFacets :many
+SELECT size_category AS value, count(*)::bigint AS count
+FROM datasets
+WHERE NOT hidden
+GROUP BY size_category
+ORDER BY size_category
+`
+
+type ListSizeFacetsRow struct {
+	Value string `json:"value"`
+	Count int64  `json:"count"`
+}
+
+func (q *Queries) ListSizeFacets(ctx context.Context) ([]ListSizeFacetsRow, error) {
+	rows, err := q.db.Query(ctx, listSizeFacets)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListSizeFacetsRow{}
+	for rows.Next() {
+		var i ListSizeFacetsRow
+		if err := rows.Scan(&i.Value, &i.Count); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listSourceFacets = `-- name: ListSourceFacets :many
+SELECT source AS value, count(*)::bigint AS count
+FROM datasets
+WHERE NOT hidden
+GROUP BY source
+ORDER BY count DESC, source ASC
+`
+
+type ListSourceFacetsRow struct {
+	Value string `json:"value"`
+	Count int64  `json:"count"`
+}
+
+func (q *Queries) ListSourceFacets(ctx context.Context) ([]ListSourceFacetsRow, error) {
+	rows, err := q.db.Query(ctx, listSourceFacets)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListSourceFacetsRow{}
+	for rows.Next() {
+		var i ListSourceFacetsRow
+		if err := rows.Scan(&i.Value, &i.Count); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listTaskFacets = `-- name: ListTaskFacets :many
+SELECT task::text AS value, count(*)::bigint AS count
+FROM datasets d
+CROSS JOIN LATERAL unnest(d.task_categories) AS task
+WHERE NOT d.hidden
+GROUP BY task
+ORDER BY count DESC, task ASC
+`
+
+type ListTaskFacetsRow struct {
+	Value string `json:"value"`
+	Count int64  `json:"count"`
+}
+
+func (q *Queries) ListTaskFacets(ctx context.Context) ([]ListTaskFacetsRow, error) {
+	rows, err := q.db.Query(ctx, listTaskFacets)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListTaskFacetsRow{}
+	for rows.Next() {
+		var i ListTaskFacetsRow
+		if err := rows.Scan(&i.Value, &i.Count); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

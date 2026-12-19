@@ -29,6 +29,8 @@ type Options struct {
 	AdminSessions AdminSessionStore
 	// Sync backs the admin catalog sync trigger, status, and history routes.
 	Sync SyncService
+	// Catalog backs the public catalog routes; when nil they return 503.
+	Catalog CatalogService
 	// Mount exposes the router before it is returned, used by tests and by feature modules
 	// that register additional routes.
 	Mount func(r chi.Router)
@@ -109,6 +111,8 @@ func NewRouter(opts Options) http.Handler {
 
 	r.Get("/healthz", a.handleHealth)
 	r.Get("/readyz", a.handleReadiness)
+
+	registerCatalogRoutes(r, opts.Catalog)
 
 	adminAuth := adminAuthMiddleware(opts.AdminSessions, opts.AllowedOrigins)
 	r.With(adminAuth).Post("/api/v1/admin/sync", a.handleTriggerSync)

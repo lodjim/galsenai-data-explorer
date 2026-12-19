@@ -40,6 +40,7 @@ type Querier interface {
 	GetLatestFinishedSyncRun(ctx context.Context) (SyncRun, error)
 	GetLatestScheduledSyncRun(ctx context.Context) (SyncRun, error)
 	GetPlatformStats(ctx context.Context) (GetPlatformStatsRow, error)
+	GetPublicDatasetFile(ctx context.Context, arg GetPublicDatasetFileParams) (GetPublicDatasetFileRow, error)
 	GetReviewVoteByID(ctx context.Context, id uuid.UUID) (ReviewVote, error)
 	GetRowQuality(ctx context.Context, arg GetRowQualityParams) (RowQuality, error)
 	GetRunningSyncRun(ctx context.Context) (SyncRun, error)
@@ -61,13 +62,23 @@ type Querier interface {
 	ListDatasetSplits(ctx context.Context, datasetID uuid.UUID) ([]DatasetSplit, error)
 	ListFeaturedDatasets(ctx context.Context, limitCount int32) ([]Dataset, error)
 	ListLanguageFacets(ctx context.Context) ([]ListLanguageFacetsRow, error)
+	ListLanguagesByCodes(ctx context.Context, codes []string) ([]ListLanguagesByCodesRow, error)
 	ListLicenseFacets(ctx context.Context) ([]ListLicenseFacetsRow, error)
+	ListModalityFacets(ctx context.Context) ([]ListModalityFacetsRow, error)
 	ListOpenReviewReports(ctx context.Context, arg ListOpenReviewReportsParams) ([]ReviewReport, error)
-	ListPublicDatasets(ctx context.Context, arg ListPublicDatasetsParams) ([]Dataset, error)
+	ListPublicDatasetFiles(ctx context.Context, datasetID uuid.UUID) ([]ListPublicDatasetFilesRow, error)
+	// Public catalog search. Text search matches word prefixes (prefix_query,
+	// for example 'wolof:* & tts:*') or a substring (search_like, already
+	// escaped and wrapped in %). Array filters match any of the given values; the
+	// different filters combine with AND.
+	ListPublicDatasets(ctx context.Context, arg ListPublicDatasetsParams) ([]ListPublicDatasetsRow, error)
 	ListReviewVotesByDataset(ctx context.Context, arg ListReviewVotesByDatasetParams) ([]ReviewVote, error)
+	ListSizeFacets(ctx context.Context) ([]ListSizeFacetsRow, error)
+	ListSourceFacets(ctx context.Context) ([]ListSourceFacetsRow, error)
 	ListSubmissionEvents(ctx context.Context, submissionID uuid.UUID) ([]SubmissionEvent, error)
 	ListSubmissions(ctx context.Context, arg ListSubmissionsParams) ([]Submission, error)
 	ListSyncRuns(ctx context.Context, arg ListSyncRunsParams) ([]SyncRun, error)
+	ListTaskFacets(ctx context.Context) ([]ListTaskFacetsRow, error)
 	ListUserBookmarks(ctx context.Context, userID uuid.UUID) ([]Bookmark, error)
 	ListUserContributionEvents(ctx context.Context, userID uuid.UUID) ([]ContributionEvent, error)
 	RecomputeRowQualityFromVotes(ctx context.Context, arg RecomputeRowQualityFromVotesParams) (RowQuality, error)

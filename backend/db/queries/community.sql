@@ -73,8 +73,8 @@ WHERE b.user_id = $1
 ORDER BY b.created_at DESC;
 
 -- name: RecordDownloadEvent :one
-INSERT INTO download_events (dataset_id, user_id, config, split, file_path, bytes)
-VALUES ($1, $2, $3, $4, $5, $6)
+INSERT INTO download_events (dataset_id, user_id, config, split, file_path, bytes, ip_hash)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
 RETURNING *;
 
 -- name: AppendAuditLog :one
