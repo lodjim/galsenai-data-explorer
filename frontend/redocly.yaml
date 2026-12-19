@@ -1,0 +1,8 @@
+extends:
+  - recommended
+
+rules:
+  # Health probes intentionally have no 4xx branch, and the download endpoint's only success
+  # response is a 302 redirect to Hugging Face. All other operations document their 4xx branches.
+  operation-4xx-response: off
+  operation-2xx-response: off
