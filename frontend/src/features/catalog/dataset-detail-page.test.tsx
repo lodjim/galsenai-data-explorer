@@ -105,7 +105,7 @@ describe("DatasetDetailPage", () => {
 
     expect(
       await screen.findByRole("heading", {
-        name: "Row previews are on the way",
+        name: "Rows could not be loaded",
       })
     ).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Data Explorer" })).toHaveAttribute(

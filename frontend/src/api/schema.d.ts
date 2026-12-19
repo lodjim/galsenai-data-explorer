@@ -292,9 +292,12 @@ export interface paths {
         /**
          * Filter and/or order rows through the validated `where` grammar
          * @description `where` accepts only allowlisted comparisons against scalar columns, joined by `AND`, for example
-         *     `text ILIKE "%wolof%"` or `lang = "wo"`. Supported operators are `=`, `!=`, `>`, `>=`, `<`, `<=`, `LIKE`,
-         *     `ILIKE`, and `IN (...)` for enum-like strings. `orderby` is `column ASC` or `column DESC`. Unknown columns,
-         *     other SQL keywords, comments, semicolons, and subqueries are rejected with 400 before reaching Hugging Face.
+         *     `text ILIKE '%wolof%'` or `"lang" = 'wo'`. Column names may be bare or double-quoted; text values use
+         *     single quotes (double a quote to escape it). Supported operators are `=`, `!=` (or `<>`), `>`, `>=`, `<`,
+         *     `<=`, `LIKE` and `ILIKE` (text columns), and `IN (...)` (text and integer columns, up to 50 values); at
+         *     most 10 conditions. `orderby` is `column`, `column ASC`, or `column DESC`. Unknown or media columns, type
+         *     mismatches, `OR`, other SQL keywords, comments, semicolons, and subqueries are rejected with 400
+         *     (`invalid_filter`) before reaching Hugging Face, which receives a canonical re-rendering of the clause.
          */
         get: operations["filterDatasetRows"];
         put?: never;
@@ -2799,6 +2802,8 @@ export interface operations {
                 split: components["parameters"]["SplitQuery"];
                 row_idx: number;
                 column: string;
+                /** @description Set to `1` to serve the asset as an attachment (download) instead of inline. */
+                download?: "1";
             };
             header?: {
                 Range?: string;

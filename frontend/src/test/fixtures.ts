@@ -1,6 +1,7 @@
 import type {
   DatasetDetail,
   DatasetFacetsResponse,
+  DatasetRowsResponse,
   DatasetSummary,
   PaginatedDatasets,
 } from "@/api/types"
@@ -133,4 +134,93 @@ export const facetsFixture: DatasetFacetsResponse = {
   licenses: [{ value: "cc-by-4.0", label: "CC BY 4.0", count: 6 }],
   sizes: [{ value: "10k_100k", label: "10K–100K rows", count: 4 }],
   sources: [{ value: "galsenai", label: "GalsenAI", count: 9 }],
+}
+
+const wolofSentence =
+  "Ndax yaa ngi wax ci kàllaama wolof? Dégg naa ko bu baax, waaye dama bëgg a jàng ko ba mu gën a leer. Lii mooy benn mbind mu gudd ngir seetlu ni ñuy wone mbind yu gudd ci tabal bi, te du ñàkk a gën a gudd."
+
+export function rowsResponse(
+  overrides: Partial<DatasetRowsResponse> = {}
+): DatasetRowsResponse {
+  const offset = overrides.offset ?? 0
+  return {
+    dataset: "galsenai/wolof_tts",
+    config: "default",
+    split: "train",
+    features: [
+      {
+        name: "audio",
+        type: "audio",
+        raw_type: "Audio(sampling_rate=16000)",
+        nullable: true,
+        description: null,
+        fields: {},
+        class_names: null,
+      },
+      {
+        name: "text",
+        type: "string",
+        raw_type: "string",
+        nullable: true,
+        description: null,
+        fields: {},
+        class_names: null,
+      },
+      {
+        name: "label",
+        type: "class_label",
+        raw_type: "ClassLabel",
+        nullable: true,
+        description: null,
+        fields: {},
+        class_names: ["bad", "good"],
+      },
+      {
+        name: "tokens",
+        type: "list",
+        raw_type: "Sequence(string)",
+        nullable: true,
+        description: null,
+        fields: {},
+        class_names: null,
+      },
+    ],
+    rows: [
+      {
+        row_idx: offset,
+        row_hash: "a".repeat(64),
+        truncated_cells: [],
+        data: {
+          audio: null,
+          text: "Naka nga def?",
+          label: 1,
+          tokens: ["naka", "nga", "def"],
+        },
+        media: {
+          audio: {
+            kind: "audio",
+            url: `/api/v1/datasets/galsenai/wolof_tts/media?column=audio&config=default&row_idx=${offset}&split=train`,
+            content_type: "audio/wav",
+            duration_ms: null,
+            width: null,
+            height: null,
+            size_bytes: null,
+          },
+        },
+      },
+      {
+        row_idx: offset + 1,
+        row_hash: "b".repeat(64),
+        truncated_cells: ["text"],
+        data: { audio: null, text: wolofSentence, label: 0, tokens: [] },
+        media: {},
+      },
+    ],
+    offset,
+    length: 25,
+    total_rows: 36_009,
+    where: null,
+    orderby: null,
+    ...overrides,
+  }
 }
