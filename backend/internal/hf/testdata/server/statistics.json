@@ -1,0 +1,103 @@
+{
+  "num_examples": 28807,
+  "statistics": [
+    {
+      "column_name": "audio",
+      "column_type": "audio",
+      "column_statistics": {
+        "nan_count": 0,
+        "nan_proportion": 0.0,
+        "min": 1.18162,
+        "max": 50.64,
+        "mean": 5.1749,
+        "median": 4.064,
+        "std": 3.59465,
+        "histogram": {
+          "hist": [
+            23218,
+            3253,
+            1702,
+            442,
+            138,
+            41,
+            10,
+            2,
+            0,
+            1
+          ],
+          "bin_edges": [
+            1.18162,
+            6.12746,
+            11.0733,
+            16.01913,
+            20.96497,
+            25.91081,
+            30.85665,
+            35.80249,
+            40.74832,
+            45.69416,
+            50.64
+          ]
+        }
+      }
+    },
+    {
+      "column_name": "sentence",
+      "column_type": "string_text",
+      "column_statistics": {
+        "nan_count": 0,
+        "nan_proportion": 0.0,
+        "min": 0,
+        "max": 418,
+        "mean": 59.39053,
+        "median": 44.0,
+        "std": 47.46931,
+        "histogram": {
+          "hist": [
+            12923,
+            10378,
+            2529,
+            1535,
+            856,
+            417,
+            138,
+            24,
+            6,
+            1
+          ],
+          "bin_edges": [
+            0,
+            42,
+            84,
+            126,
+            168,
+            210,
+            252,
+            294,
+            336,
+            378,
+            418
+          ]
+        }
+      }
+    },
+    {
+      "column_name": "source",
+      "column_type": "string_label",
+      "column_statistics": {
+        "nan_count": 0,
+        "nan_proportion": 0.0,
+        "no_label_count": 0,
+        "no_label_proportion": 0.0,
+        "n_unique": 4,
+        "frequencies": {
+          "alffa": 12599,
+          "fleurs": 2279,
+          "urban_bus": 5346,
+          "kallama": 8583
+        }
+      }
+    }
+  ],
+  "partial": false
+}

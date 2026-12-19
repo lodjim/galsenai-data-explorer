@@ -1,0 +1,86 @@
+{
+  "_id": "67a4d3b6b1ff48eb85ae13ab",
+  "id": "galsenai/centralized_wolof_french_translation_data",
+  "author": "galsenai",
+  "sha": "cda16be08c424e80cb7edd844e2492c237f0db71",
+  "lastModified": "2025-02-06T15:22:36.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+  ],
+  "downloads": 80,
+  "likes": 3,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "wo",
+          "dtype": "string"
+        },
+        {
+          "name": "fr",
+          "dtype": "string"
+        },
+        {
+          "name": "source",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 14998777,
+          "num_examples": 98345
+        }
+      ],
+      "download_size": 7812790,
+      "dataset_size": 14998777
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "size": 2461
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "5e49947f72f72f1c24089febb37472e4da208f23",
+      "size": 345
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet",
+      "blobId": "04e9f594e0cbbaa42feff2dac9a1fea031165af5",
+      "size": 7812790,
+      "lfs": {
+        "sha256": "768ac605e5f03ae7856527e38aab274aa3b09973597aadd02ef4256f3c5f869e",
+        "size": 7812790,
+        "pointerSize": 132
+      }
+    }
+  ],
+  "createdAt": "2025-02-06T15:22:30.000Z",
+  "usedStorage": 7812790,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

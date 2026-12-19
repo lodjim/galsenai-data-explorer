@@ -1,0 +1,82 @@
+{
+  "_id": "67bdc4470379590d6ed7673b",
+  "id": "galsenai/english-wolof-smol-translation",
+  "author": "galsenai",
+  "sha": "4126d722379ac569b1a452afb5023c474becb411",
+  "lastModified": "2025-02-25T13:23:21.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+  ],
+  "downloads": 29,
+  "likes": 0,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "en",
+          "dtype": "string"
+        },
+        {
+          "name": "wo",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 665075,
+          "num_examples": 7405
+        }
+      ],
+      "download_size": 494603,
+      "dataset_size": 665075
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "size": 2461
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "4029788e8fa8c22a9f731d61e1a9294e47f21058",
+      "size": 304
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet",
+      "blobId": "85f5de64af2538f2c48e3c5c1359d8842373b759",
+      "size": 494603,
+      "lfs": {
+        "sha256": "09d3fc7eef0de8863dd8fe695cd8830a0aefea94290ce3f7b1c5902a200a02ac",
+        "size": 494603,
+        "pointerSize": 131
+      }
+    }
+  ],
+  "createdAt": "2025-02-25T13:23:19.000Z",
+  "usedStorage": 494603,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

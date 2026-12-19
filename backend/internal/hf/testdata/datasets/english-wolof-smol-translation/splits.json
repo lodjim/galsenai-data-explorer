@@ -1,0 +1,11 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/english-wolof-smol-translation",
+      "config": "default",
+      "split": "train"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}

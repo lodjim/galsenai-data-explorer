@@ -1,0 +1,234 @@
+{
+  "_id": "63d554b25be6a7217500603c",
+  "id": "galsenai/waxal_dataset",
+  "author": "galsenai",
+  "sha": "0dcfd24a523f61a205f0f2a052af64bbb10f558d",
+  "lastModified": "2024-09-22T19:51:03.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "language:wo",
+    "language:fuc",
+    "language:srr",
+    "license:creativeml-openrail-m",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:audio",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nKeyword spotting refers to the task of learning to detect spoken keywords. It interfaces all modern voice-based virtual assistants on the market: Amazon’s Alexa, Apple’s Siri, and the Google Home device. Contrarily to speech recognition models, keyword spotting doesn’t run on the cloud, but directly on the device. \nThe motivation of this paper is to extend the Speech commands dataset (Warden 2018) with African languages. In particular, we are going to focus on 4… See the full description on the dataset page: https://huggingface.co/datasets/galsenai/waxal_dataset.",
+  "downloads": 76,
+  "likes": 3,
+  "cardData": {
+    "license": "creativeml-openrail-m",
+    "dataset_info": {
+      "features": [
+        {
+          "name": "audio",
+          "dtype": "audio"
+        },
+        {
+          "name": "label",
+          "dtype": {
+            "class_label": {
+              "names": {
+                "0": "A canoon",
+                "1": "A cinj",
+                "2": "A keen",
+                "3": "A lanq",
+                "4": "A ñaaƴ",
+                "5": "A ñamaak",
+                "6": "Alaa",
+                "7": "Bacaac",
+                "8": "Benn",
+                "9": "Bálamuk",
+                "10": "Búbaar",
+                "11": "Caggal",
+                "12": "Ceme",
+                "13": "Ci ginnaaw",
+                "14": "Ci kanam",
+                "15": "Ci kow",
+                "16": "Ci suuf",
+                "17": "Càmmoñ",
+                "18": "Darnde",
+                "19": "Dow",
+                "20": "Doxal",
+                "21": "Déedet",
+                "22": "Eey",
+                "23": "Esuwa",
+                "24": "Eyen",
+                "25": "Eé",
+                "26": "Fatiya",
+                "27": "Fukk",
+                "28": "Funoom",
+                "29": "Futok",
+                "30": "Futok di sibaakiir",
+                "31": "Futok di sigaba",
+                "32": "Futok di sífeejir",
+                "33": "Futok di yákon",
+                "34": "Fácul",
+                "35": "Garab",
+                "36": "Goo",
+                "37": "Hani",
+                "38": "Jaay",
+                "39": "Jeegom",
+                "40": "Jeenay",
+                "41": "Jeetati",
+                "42": "Jeeɗiɗi",
+                "43": "Jik",
+                "44": "Jiku",
+                "45": "Joy",
+                "46": "Juni",
+                "47": "Junne",
+                "48": "Juroom",
+                "49": "Juroom-benn",
+                "50": "Juroom-ñaar",
+                "51": "Juroom-ñeent",
+                "52": "Juroom-ñett",
+                "53": "Jënd",
+                "54": "Kakamben",
+                "55": "Kamay",
+                "56": "Kanoomen",
+                "57": "Kákambul",
+                "58": "Kárir",
+                "59": "Lal",
+                "60": "Lees",
+                "61": "Leng",
+                "62": "Leɗki",
+                "63": "Li",
+                "64": "Mbaamir",
+                "65": "Mbalndi",
+                "66": "Nano",
+                "67": "Naxik",
+                "68": "Nay",
+                "69": "Ndaxar",
+                "70": "Ndeyjoor",
+                "71": "Ndiga",
+                "72": "Ndiiƭ",
+                "73": "Njong",
+                "74": "O ɓox",
+                "75": "Picc",
+                "76": "Rawaandu",
+                "77": "Sappo",
+                "78": "Sibaakiir",
+                "79": "Sigaba",
+                "80": "Solndu",
+                "81": "Soodde",
+                "82": "Sífeejir",
+                "83": "Tadik",
+                "84": "Tati",
+                "85": "Taxawal",
+                "86": "Teemedere",
+                "87": "Teemeed",
+                "88": "Tentaam",
+                "89": "Tik",
+                "90": "Took",
+                "91": "Tus",
+                "92": "Téemeer",
+                "93": "Ub /Tëj",
+                "94": "Ub/Tëj",
+                "95": "Ubbi /Tijji",
+                "96": "Udditde",
+                "97": "Uddude",
+                "98": "Ujaw",
+                "99": "Ujunere",
+                "100": "Ujuum",
+                "101": "Uñen",
+                "102": "Waafulet",
+                "103": "Waaw",
+                "104": "Weg",
+                "105": "Wet",
+                "106": "Wúli",
+                "107": "Xa-aa",
+                "108": "Xaj",
+                "109": "Xarɓaxay",
+                "110": "Yahdu",
+                "111": "Yeeso",
+                "112": "Yeeyde",
+                "113": "Yákon",
+                "114": "Ñaamo",
+                "115": "Ñaar",
+                "116": "Ñeent",
+                "117": "Ñett",
+                "118": "Ɗiɗi",
+                "119": "Ƥetaa-fo-leng",
+                "120": "Ƥetaa-naxak",
+                "121": "Ƥetaa-tadak",
+                "122": "Ƥetaa-ƭaq",
+                "123": "Ƥetik"
+              }
+            }
+          }
+        },
+        {
+          "name": "translation",
+          "dtype": "string"
+        },
+        {
+          "name": "locale_id",
+          "dtype": "int64"
+        },
+        {
+          "name": "transcript",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 567773923.639,
+          "num_examples": 26387
+        }
+      ],
+      "download_size": 546144081,
+      "dataset_size": 567773923.639
+    },
+    "language": [
+      "wo",
+      "fuc",
+      "srr"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "f4f3945bd7150d3e12988485c42da1f8c29c59f8",
+      "size": 2265
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "926c12e2cbbb8df6db10cbfe80fadbad5dccfe23",
+      "size": 4863
+    },
+    {
+      "rfilename": "data/train-00000-of-00002-83fa95ff2bbd4c0c.parquet",
+      "blobId": "15f531b304548e756aa07125190da91f0a9c6a75",
+      "size": 272393517,
+      "lfs": {
+        "sha256": "9bd998791d904d90ba5af639357cb28b3f4d6a2dd29324d573a94c9bb917e3d6",
+        "size": 272393517,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00001-of-00002-9386685409aa69f1.parquet",
+      "blobId": "fb89f43dd3cbc4e718cdd217d5f45f1f06707d80",
+      "size": 273750564,
+      "lfs": {
+        "sha256": "5c4f782490976ebe18a285b808ba77bbf5cee9167cb0604a03f2698fb78d7795",
+        "size": 273750564,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "createdAt": "2023-01-28T17:00:34.000Z",
+  "usedStorage": 13416756750,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

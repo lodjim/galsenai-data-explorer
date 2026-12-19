@@ -1,0 +1,123 @@
+{
+  "_id": "6571c87b09c6503f47e437c0",
+  "id": "galsenai/french-wolof-translation",
+  "author": "galsenai",
+  "sha": "7ff8a0ae33de84c1088aea7c4f22636bef9e5100",
+  "lastModified": "2025-04-05T01:29:45.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "language:wo",
+    "language:fr",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "description": "\n  \n",
+  "downloads": 308,
+  "likes": 12,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "french",
+          "dtype": "string"
+        },
+        {
+          "name": "wolof",
+          "dtype": "string"
+        },
+        {
+          "name": "sources",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 3973962,
+          "num_examples": 17777
+        }
+      ],
+      "download_size": 2681408,
+      "dataset_size": 3973962
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ],
+    "language": [
+      "wo",
+      "fr"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "28df5f900b358436f0267334b3e3e9af33f917ba",
+      "size": 2307
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "016ed12d91422dda4bc1466728d6e133f7cfe963",
+      "size": 504
+    },
+    {
+      "rfilename": "data/dev-00000-of-00001.parquet",
+      "blobId": "fbc4b68587aa80e4ede803d4aa8a75c1187ceca6",
+      "size": 349374,
+      "lfs": {
+        "sha256": "4672e6ad92a238d79a8dee1419f5507c2159be93b6abc13ec94c304f4563295b",
+        "size": 349374,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "data/test-00000-of-00001.parquet",
+      "blobId": "fbcabd542ec19fd0183348e9ce2be31e07d994e1",
+      "size": 451836,
+      "lfs": {
+        "sha256": "3ae92608376d9e7c487822a39d0358e9e0da6bc94c8af38b1eaf585d665304f2",
+        "size": 451836,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet",
+      "blobId": "743512ba2af9b86c0cddf9d17757ff9e5b9977aa",
+      "size": 2681408,
+      "lfs": {
+        "sha256": "bd4910104fc121ff6924ca9a8b1a0d6bdaa6f28601108703cc9b29b2dc9eb27e",
+        "size": 2681408,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "distribution.png",
+      "blobId": "e045c2ec807ff35b69aa38b7d086ba54c7083963",
+      "size": 23782,
+      "lfs": {
+        "sha256": "3c3a53d24df821dcf48458a84ca4d4ec68911b27e367a0b55d53aae88b9ff064",
+        "size": 23782,
+        "pointerSize": 130
+      }
+    }
+  ],
+  "createdAt": "2023-12-07T13:28:27.000Z",
+  "usedStorage": 10369133,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

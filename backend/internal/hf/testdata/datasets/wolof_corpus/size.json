@@ -1,0 +1,39 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/wolof_corpus",
+      "num_bytes_original_files": 4792167,
+      "num_bytes_parquet_files": 4792167,
+      "num_bytes_memory": 6684807,
+      "num_rows": 52706,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/wolof_corpus",
+        "config": "default",
+        "num_bytes_original_files": 4792167,
+        "num_bytes_parquet_files": 4792167,
+        "num_bytes_memory": 6684807,
+        "num_rows": 52706,
+        "num_columns": 1,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/wolof_corpus",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 4792167,
+        "num_bytes_memory": 6684807,
+        "num_rows": 52706,
+        "num_columns": 1,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

@@ -1,0 +1,11 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/french-wolof-translation",
+      "config": "default",
+      "split": "train"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}

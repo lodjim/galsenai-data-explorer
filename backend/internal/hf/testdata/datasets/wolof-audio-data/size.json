@@ -1,0 +1,49 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/wolof-audio-data",
+      "num_bytes_original_files": 6474496191,
+      "num_bytes_parquet_files": 6474496191,
+      "num_bytes_memory": 6655233583,
+      "num_rows": 35075,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/wolof-audio-data",
+        "config": "default",
+        "num_bytes_original_files": 6474496191,
+        "num_bytes_parquet_files": 6474496191,
+        "num_bytes_memory": 6655233583,
+        "num_rows": 35075,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/wolof-audio-data",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 5193501595,
+        "num_bytes_memory": 5512197844,
+        "num_rows": 28807,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "galsenai/wolof-audio-data",
+        "config": "default",
+        "split": "test",
+        "num_bytes_parquet_files": 1280994596,
+        "num_bytes_memory": 1143035739,
+        "num_rows": 6268,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

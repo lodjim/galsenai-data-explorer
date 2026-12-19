@@ -1,0 +1,258 @@
+{
+  "_id": "69d3c1f6ec4f942f194849f5",
+  "id": "galsenai/WaxalNLP",
+  "author": "galsenai",
+  "sha": "8af9cfcd9dc88b4050c34ebd006a14eb836195de",
+  "lastModified": "2026-04-07T21:19:01.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:audio",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tGoogle WaxalNLP Wolof Re-alignment\n\t\n\nGoogle introduced WAXAL, a new open dataset for 21 African languages, to tackle data scarcity and build inclusive speech technology. However, the Wolof language has experienced alignment issues between the audio files and their transcriptions, making the dataset unusable.\nWe therefore propose to correct this using a simple and effective approach:\n\nFor each audio clip, we generated a transcription using Google Gemini ASR.\nFor each generated… See the full description on the dataset page: https://huggingface.co/datasets/galsenai/WaxalNLP.",
+  "downloads": 204,
+  "likes": 10,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "id",
+          "dtype": "string"
+        },
+        {
+          "name": "speaker_id",
+          "dtype": "string"
+        },
+        {
+          "name": "locale",
+          "dtype": "string"
+        },
+        {
+          "name": "audio",
+          "dtype": "audio"
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        },
+        {
+          "name": "gender",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 5289296605,
+          "num_examples": 834
+        },
+        {
+          "name": "test",
+          "num_bytes": 716327773,
+          "num_examples": 111
+        },
+        {
+          "name": "validation",
+          "num_bytes": 565064607,
+          "num_examples": 97
+        }
+      ],
+      "download_size": 6146314403,
+      "dataset_size": 6570688985
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          },
+          {
+            "split": "test",
+            "path": "data/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "data/validation-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "size": 2504
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "f7ee47b54b86f0128bb18de4667ce0c7e0ea0470",
+      "size": 5236
+    },
+    {
+      "rfilename": "data/test-00000-of-00002.parquet",
+      "blobId": "3b303f4efdb0a154c8eee1255fcc2a27b5bccf44",
+      "size": 295953953,
+      "lfs": {
+        "sha256": "109babb09ac509b40c541029d8ac994ae77935e31edb6463d234ae95c3ef218d",
+        "size": 295953953,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/test-00001-of-00002.parquet",
+      "blobId": "282f911a7be513eaa0ad02f69451b06104f390c9",
+      "size": 349388578,
+      "lfs": {
+        "sha256": "fc62e980a0c82562ff14ff71a49b1c21601ff673a940dff2adf4a4459b5731c4",
+        "size": 349388578,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00000-of-00011.parquet",
+      "blobId": "e55f4c3b342af69068ef4db1f9aef358a98ed34b",
+      "size": 580858476,
+      "lfs": {
+        "sha256": "75e149b29aa83d27a0585c408cbe06eb27faf103834b05efb1a4acd2c9567d78",
+        "size": 580858476,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00001-of-00011.parquet",
+      "blobId": "b0259e4c85c51d7a86f95e1266e06bbf224f83b5",
+      "size": 390179053,
+      "lfs": {
+        "sha256": "5be2dee5439b70b61c536956f58c59f993b9b4b03ce2d6e61bca1f1edf674997",
+        "size": 390179053,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00002-of-00011.parquet",
+      "blobId": "9028540b39301a9c218ac7b5d0cb9c0ac898cbcc",
+      "size": 507947939,
+      "lfs": {
+        "sha256": "debbf7295072b9d5ca1a46856c7ead817a8218d42a6f65144ecca0b8dc426418",
+        "size": 507947939,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00003-of-00011.parquet",
+      "blobId": "0c04c0df8086c3eca51e1198b631df65acb1258f",
+      "size": 423236939,
+      "lfs": {
+        "sha256": "6e17d041f3529a4a301b8b4218c0325b392da1bae5b20d40b8dd9721d53cfdfa",
+        "size": 423236939,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00004-of-00011.parquet",
+      "blobId": "842da97d80b7f63a7a45cacb50e22b077044b4bc",
+      "size": 486618806,
+      "lfs": {
+        "sha256": "74f4923b3e86c09c451608ac5d5bfae11e6e05fa7d51e581051bd1527b77cb05",
+        "size": 486618806,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00005-of-00011.parquet",
+      "blobId": "1aca8e3239b568291a204d01377b66fec026f85a",
+      "size": 449214844,
+      "lfs": {
+        "sha256": "b89c1eba7daa2ce7d71be272c328ed37e7108d0539af6192613aa58cade60021",
+        "size": 449214844,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00006-of-00011.parquet",
+      "blobId": "40e46b3ce233dca91baf2e2907e2ca2b5cbc4f76",
+      "size": 385685469,
+      "lfs": {
+        "sha256": "07f1a8e9a3e6e1df2e1ad431b0dc8fd73add63620a907239c2e5e4e324d052f2",
+        "size": 385685469,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00007-of-00011.parquet",
+      "blobId": "86f1b53b184db50b1ee82424b9a62a0a62e41f91",
+      "size": 378511510,
+      "lfs": {
+        "sha256": "8fae2d4ba761a9ebc2df8629ff5d78381454efdf442780c1811c07d3dcde6084",
+        "size": 378511510,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00008-of-00011.parquet",
+      "blobId": "da1527bc8addf1bcc5d16025def31acca8964463",
+      "size": 549998733,
+      "lfs": {
+        "sha256": "7fadf63887fede1a0d296c379b81986e695602ead1590c05dd02873eadb0e97b",
+        "size": 549998733,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00009-of-00011.parquet",
+      "blobId": "63bdded9e37bb604c7e4ecf25fbfaef85f6d906c",
+      "size": 411107112,
+      "lfs": {
+        "sha256": "09605b56eafa92794e28efff1aa46eb4facae0c30b8c4fda9ed57f886c33005f",
+        "size": 411107112,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00010-of-00011.parquet",
+      "blobId": "d215862168b067e2635cd020b7ec782f3b7b50d9",
+      "size": 415815425,
+      "lfs": {
+        "sha256": "36aae045a5cce00a003ebd7eb1eeb90d0b0c53a9fa84eed23a87cd3d293d6db3",
+        "size": 415815425,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/validation-00000-of-00002.parquet",
+      "blobId": "b1a187b1dfae69cf22145de1f89f4ddc0fb31fe5",
+      "size": 186966277,
+      "lfs": {
+        "sha256": "e0cffc358abf70c24ddb1d36523b5b7bb366a08af6acbf9a29b23f975cb1509a",
+        "size": 186966277,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/validation-00001-of-00002.parquet",
+      "blobId": "a1089e7ed6bb678b0d883a69d67dd8aec7dc9ae5",
+      "size": 334831289,
+      "lfs": {
+        "sha256": "209d9145982fa23f6f1def6dd766e342f02346d370b1fff3a1eee19301f07d4f",
+        "size": 334831289,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "createdAt": "2026-04-06T14:23:50.000Z",
+  "usedStorage": 12292628615,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

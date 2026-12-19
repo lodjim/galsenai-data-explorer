@@ -1,0 +1,16 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/wolof_tts",
+      "config": "default",
+      "split": "train"
+    },
+    {
+      "dataset": "galsenai/wolof_tts",
+      "config": "default",
+      "split": "test"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}

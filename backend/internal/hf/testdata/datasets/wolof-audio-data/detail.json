@@ -1,0 +1,244 @@
+{
+  "_id": "6754c1459b57b4baf07245c3",
+  "id": "galsenai/wolof-audio-data",
+  "author": "galsenai",
+  "sha": "c4786b6fa7ab1e8c7e2d855bae55a1983cf21e60",
+  "lastModified": "2024-12-25T12:42:59.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:automatic-speech-recognition",
+    "language:wo",
+    "license:apache-2.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:audio",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tWolof Audio Dataset\n\t\n\nThe Wolof Audio Dataset is a collection of audio recordings and their corresponding transcriptions in Wolof. This dataset is designed to support the development of Automatic Speech Recognition (ASR) models for the Wolof language. It was created by combining four existing datasets:\n\nALFFA: Available at serge-wilson/wolof_speech_transcription\nFLEURS: Available at vonewman/fleurs-wolof-dataset\nUrban Bus Wolof Speech Dataset: Available at vonewman/urban-bus-wolof… See the full description on the dataset page: https://huggingface.co/datasets/galsenai/wolof-audio-data.",
+  "downloads": 340,
+  "likes": 7,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "audio",
+          "dtype": {
+            "audio": {
+              "sampling_rate": 16000
+            }
+          }
+        },
+        {
+          "name": "sentence",
+          "dtype": "string"
+        },
+        {
+          "name": "source",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 5387295926.242,
+          "num_examples": 28807
+        },
+        {
+          "name": "test",
+          "num_bytes": 1290121556.452,
+          "num_examples": 6268
+        }
+      ],
+      "download_size": 6474496191,
+      "dataset_size": 6677417482.693999
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          },
+          {
+            "split": "test",
+            "path": "data/test-*"
+          }
+        ]
+      }
+    ],
+    "license": "apache-2.0",
+    "task_categories": [
+      "automatic-speech-recognition"
+    ],
+    "language": [
+      "wo"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "size": 2461
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "d9836b9d458af64571ccab0fd43fc7480303cdc0",
+      "size": 2855
+    },
+    {
+      "rfilename": "data/test-00000-of-00003.parquet",
+      "blobId": "a8ceba0c26ddbd2cccd5e93c46082f0930e1f648",
+      "size": 428955151,
+      "lfs": {
+        "sha256": "81f6723897be398cadba6f2818c12cbd4c09e791292c8cadc9f0697db456232b",
+        "size": 428955151,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/test-00001-of-00003.parquet",
+      "blobId": "83c9a44e2bf0ca4e63510df6c9a03c4a6491688d",
+      "size": 415927267,
+      "lfs": {
+        "sha256": "4b607f3276e341c7a24016ace79ef85a3258b37e8aef9929e7e9a6f076fc5c49",
+        "size": 415927267,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/test-00002-of-00003.parquet",
+      "blobId": "2db7405b1f15ec2b33f0830548e0260899f16a37",
+      "size": 436112178,
+      "lfs": {
+        "sha256": "93da5df284be1f09ccbfb29db28713a62dbc542acf74c6e6b79b8ef802515d82",
+        "size": 436112178,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00000-of-00011.parquet",
+      "blobId": "012a15abd43a4ae26c350bcc0607ee1b9ea472d6",
+      "size": 474528488,
+      "lfs": {
+        "sha256": "00baabaa43f0672665762e44956fade3e7fee43fa71a46c5122e88a1193d92c0",
+        "size": 474528488,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00001-of-00011.parquet",
+      "blobId": "0dac311120470e2b6dea5c2abc87a487547327e1",
+      "size": 451582378,
+      "lfs": {
+        "sha256": "fe63e97e0067298bcb5f47d15aba73bd18f827eafcb6494d813b436810ff1cf4",
+        "size": 451582378,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00002-of-00011.parquet",
+      "blobId": "b2dccbcd701b89190474da4fc441a69f6894113b",
+      "size": 476358528,
+      "lfs": {
+        "sha256": "fbc3fb248cf71745ceee600abe59354c8352961d1a75b30d8b9e643a071a65d5",
+        "size": 476358528,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00003-of-00011.parquet",
+      "blobId": "2e9cffd2dc6e741b2bafe4159d8784c9e0c63b36",
+      "size": 501175249,
+      "lfs": {
+        "sha256": "0ab3ba1e97cecbd92175a5a80f10c4d3fa94ed9d5eeda52f4f5c3f2885e7b152",
+        "size": 501175249,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00004-of-00011.parquet",
+      "blobId": "d4a614ff1ebf7065b44af3b343b29f245bdacfb2",
+      "size": 473277748,
+      "lfs": {
+        "sha256": "a075eb729330172475afb3c798bba8323d53d1302a70248ff1152a59f501dc3a",
+        "size": 473277748,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00005-of-00011.parquet",
+      "blobId": "4327e63fc0920768bf5377a3f5fecb6f1ed6ee89",
+      "size": 461969757,
+      "lfs": {
+        "sha256": "571c3effb0b7b152e8a8460150480fbc28f0a36c89e411b8bd4c7b6104ada838",
+        "size": 461969757,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00006-of-00011.parquet",
+      "blobId": "be853f1cb0d0de3a17f920ef41751e218d018335",
+      "size": 472434202,
+      "lfs": {
+        "sha256": "81362d4158061b6b0aaf8438b4589c347dc9a88dc83a279b00cc1d6addb504a3",
+        "size": 472434202,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00007-of-00011.parquet",
+      "blobId": "2e19ae6cb6c53d65fdf7ab6a4772dcf14cce42c8",
+      "size": 465851841,
+      "lfs": {
+        "sha256": "1739587c12fefe309989202daf45bb246d6b1da969f259b799a2d95a83bc525f",
+        "size": 465851841,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00008-of-00011.parquet",
+      "blobId": "20a64ae7e9b88d5e04fc69b1e3c3eb92811a4ff9",
+      "size": 477538176,
+      "lfs": {
+        "sha256": "b53c7606432c125c4c4ceb75ce9bc2fcda22f55581b4bc4daf99e10519f8061e",
+        "size": 477538176,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00009-of-00011.parquet",
+      "blobId": "215f4597a627bdcae617d71535d6d42edd83c1dd",
+      "size": 469556968,
+      "lfs": {
+        "sha256": "3feb64abed1bc71e8041ee2c503b28df58612828153a7dc913028b27b2114f84",
+        "size": 469556968,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00010-of-00011.parquet",
+      "blobId": "5ec4cc7ee2a11781aed017e2f0dd62c822b9aa52",
+      "size": 469228260,
+      "lfs": {
+        "sha256": "e73f689941f1b7e74c733558fa28b7188fadef138dd640169101e295d5e6975e",
+        "size": 469228260,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "createdAt": "2024-12-07T21:42:29.000Z",
+  "usedStorage": 6474496191,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

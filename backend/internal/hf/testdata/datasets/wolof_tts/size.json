@@ -1,0 +1,49 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/wolof_tts",
+      "num_bytes_original_files": 4571561616,
+      "num_bytes_parquet_files": 4571561616,
+      "num_bytes_memory": 4512419902,
+      "num_rows": 40010,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/wolof_tts",
+        "config": "default",
+        "num_bytes_original_files": 4571561616,
+        "num_bytes_parquet_files": 4571561616,
+        "num_bytes_memory": 4512419902,
+        "num_rows": 40010,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/wolof_tts",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 4114289804,
+        "num_bytes_memory": 4027708555,
+        "num_rows": 36009,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "galsenai/wolof_tts",
+        "config": "default",
+        "split": "test",
+        "num_bytes_parquet_files": 457271812,
+        "num_bytes_memory": 484711347,
+        "num_rows": 4001,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

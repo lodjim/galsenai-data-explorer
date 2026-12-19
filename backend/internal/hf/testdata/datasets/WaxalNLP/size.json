@@ -1,0 +1,59 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/WaxalNLP",
+      "num_bytes_original_files": 6146314403,
+      "num_bytes_parquet_files": 6146314403,
+      "num_bytes_memory": 6570669451,
+      "num_rows": 1042,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/WaxalNLP",
+        "config": "default",
+        "num_bytes_original_files": 6146314403,
+        "num_bytes_parquet_files": 6146314403,
+        "num_bytes_memory": 6570669451,
+        "num_rows": 1042,
+        "num_columns": 6,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/WaxalNLP",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 4979174306,
+        "num_bytes_memory": 5289282205,
+        "num_rows": 834,
+        "num_columns": 6,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "galsenai/WaxalNLP",
+        "config": "default",
+        "split": "test",
+        "num_bytes_parquet_files": 645342531,
+        "num_bytes_memory": 716325287,
+        "num_rows": 111,
+        "num_columns": 6,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "galsenai/WaxalNLP",
+        "config": "default",
+        "split": "validation",
+        "num_bytes_parquet_files": 521797566,
+        "num_bytes_memory": 565061959,
+        "num_rows": 97,
+        "num_columns": 6,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

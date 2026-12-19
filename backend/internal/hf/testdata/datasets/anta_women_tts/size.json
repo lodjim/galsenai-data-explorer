@@ -1,0 +1,39 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/anta_women_tts",
+      "num_bytes_original_files": 4622425790,
+      "num_bytes_parquet_files": 4622425790,
+      "num_bytes_memory": 5703201159,
+      "num_rows": 19947,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/anta_women_tts",
+        "config": "default",
+        "num_bytes_original_files": 4622425790,
+        "num_bytes_parquet_files": 4622425790,
+        "num_bytes_memory": 5703201159,
+        "num_rows": 19947,
+        "num_columns": 2,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/anta_women_tts",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 4622425790,
+        "num_bytes_memory": 5703201159,
+        "num_rows": 19947,
+        "num_columns": 2,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

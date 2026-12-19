@@ -1,0 +1,39 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/waxal_dataset",
+      "num_bytes_original_files": 546144081,
+      "num_bytes_parquet_files": 546144081,
+      "num_bytes_memory": 561741478,
+      "num_rows": 26387,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/waxal_dataset",
+        "config": "default",
+        "num_bytes_original_files": 546144081,
+        "num_bytes_parquet_files": 546144081,
+        "num_bytes_memory": 561741478,
+        "num_rows": 26387,
+        "num_columns": 5,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/waxal_dataset",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 546144081,
+        "num_bytes_memory": 561741478,
+        "num_rows": 26387,
+        "num_columns": 5,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

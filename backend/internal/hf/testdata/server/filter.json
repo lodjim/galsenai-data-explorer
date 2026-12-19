@@ -1,0 +1,51 @@
+{
+  "features": [
+    {
+      "feature_idx": 0,
+      "name": "french",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 1,
+      "name": "wolof",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 2,
+      "name": "sources",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "row_idx": 525,
+      "row": {
+        "french": "Si Dieu tue les gens infideles en plein acte sexuelle au Senegal, je pense que nous allons avoir une surprise.\n",
+        "wolof": "Su Yàlla doon ray njaalokat yi ci waxtu wi ñu koy defee, yaakaar naa ni dinanu am mbetteel.\n",
+        "sources": "mafand"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 915,
+      "row": {
+        "french": "However I doubt that if the Senegalese people elect Sonko President,the guy will ask permission of his maitre coranique before taking any major decisions.\n",
+        "wolof": "Waaye damay ragal, su waa Senegaal yi falee Sónko njiitu réew wi, muy tàggu sëriñam laata muy jël ay dogal yu am solo.\n",
+        "sources": "mafand"
+      },
+      "truncated_cells": []
+    }
+  ],
+  "num_rows_total": 11,
+  "num_rows_per_page": 100,
+  "partial": false
+}

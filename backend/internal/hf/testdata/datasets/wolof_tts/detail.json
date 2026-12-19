@@ -1,0 +1,206 @@
+{
+  "_id": "66cca4abd7e3cefd7d286875",
+  "id": "galsenai/wolof_tts",
+  "author": "galsenai",
+  "sha": "2991f33e73cd81095fb8bf984d6184751a9c99d2",
+  "lastModified": "2024-08-26T21:54:19.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-to-speech",
+    "language:wo",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:audio",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "arxiv:2104.02516",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tWolof TTS\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Description\n\t\n\nThis is a Wolof Text To Speech (TTS) dataset collected by Baamtu Datamation as part of the AI4D African language program. \nThe original dataset is hosted on Zenodo and it contains recordings from two (02) natif Wolof speakers (a male and female voice). Each speaker recored more than 20,000 sentences.\n\n\t\n\t\t\n\t\n\t\n\t\tSpeaking time:\n\t\n\n-- Male: 22h 28mn 41s\n-- Female: 18h 47mn 19s\n\nThe text dataset comes from news websites, Wikipedia and… See the full description on the dataset page: https://huggingface.co/datasets/galsenai/wolof_tts.",
+  "downloads": 339,
+  "likes": 11,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "audio",
+          "dtype": {
+            "audio": {
+              "sampling_rate": 16000
+            }
+          }
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        },
+        {
+          "name": "gender",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 4274917077.83,
+          "num_examples": 36009
+        },
+        {
+          "name": "test",
+          "num_bytes": 475541653.87,
+          "num_examples": 4001
+        }
+      ],
+      "download_size": 4571561616,
+      "dataset_size": 4750458731.7
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          },
+          {
+            "split": "test",
+            "path": "data/test-*"
+          }
+        ]
+      }
+    ],
+    "license": "cc-by-4.0",
+    "task_categories": [
+      "text-to-speech"
+    ],
+    "language": [
+      "wo"
+    ],
+    "pretty_name": "woloftts",
+    "size_categories": [
+      "10K<n<100K"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "55cab133643a2a73e083373d2106533678d0edd5",
+      "size": 2419
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "36fd9929249c3cc5fa58db3096038f76cc95d65e",
+      "size": 2183
+    },
+    {
+      "rfilename": "data/test-00000-of-00001.parquet",
+      "blobId": "8bbe9664e3d75a60a4fb0e57d4cb2c46f892b53b",
+      "size": 457271812,
+      "lfs": {
+        "sha256": "ef0bad91272db327f90a7b5921755e86edcc7371e6af39ecd105619cbdf193d7",
+        "size": 457271812,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00000-of-00009.parquet",
+      "blobId": "acb2c097a54877eddb9e72f42daaede136217482",
+      "size": 460304611,
+      "lfs": {
+        "sha256": "cbc998539c0ccb97ea7efee836780f027ba39650c8ac5f7d273e582db06e464b",
+        "size": 460304611,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00001-of-00009.parquet",
+      "blobId": "294ad11b0d4b22fe1d10cc04255bc4d00e8337a0",
+      "size": 453469995,
+      "lfs": {
+        "sha256": "b22199da52ca59354332857443fc97c7ee1c97dbf98b9f3a617812d75efcf9fc",
+        "size": 453469995,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00002-of-00009.parquet",
+      "blobId": "cfa10331e6707972a0bf4da56e41e36af690a310",
+      "size": 455495075,
+      "lfs": {
+        "sha256": "8fe869cfab2dbec09a5cc2f6fb5e0c2a1747710223be423f45be0f47eb2a58e7",
+        "size": 455495075,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00003-of-00009.parquet",
+      "blobId": "0d7ae9723a9e94bdb9c8b88e201d947b28dbe1e7",
+      "size": 451173326,
+      "lfs": {
+        "sha256": "75bb9e6c93aea51dfdb7e98d72d4591fbf54dc3433b8507e1c8068d7022bd4b2",
+        "size": 451173326,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00004-of-00009.parquet",
+      "blobId": "f8cfdb7d431e8cfeafe3e10a97bfaff2ab72d8f8",
+      "size": 465720336,
+      "lfs": {
+        "sha256": "e3289c4de1611336ebc3a1c200da4c537f525f1d05d239e8f7faa07b887e5daf",
+        "size": 465720336,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00005-of-00009.parquet",
+      "blobId": "6479c60bf39db207802fdc1338f16d68b638334c",
+      "size": 459845619,
+      "lfs": {
+        "sha256": "c9f3ebef37d81a22f240fa4f2ddcaec7d77da3ff9499264803c9bdc67afa97d0",
+        "size": 459845619,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00006-of-00009.parquet",
+      "blobId": "165363f395864185dd315e6a8dbc4a81253d15ba",
+      "size": 455074505,
+      "lfs": {
+        "sha256": "d7678dfa8905cd26c85283d043c0804baa872ece895e9034d38bd0f704b87f6c",
+        "size": 455074505,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00007-of-00009.parquet",
+      "blobId": "fc1117c1d34aeef89a576c364f2cdad74bca69f5",
+      "size": 454382846,
+      "lfs": {
+        "sha256": "dff50e76bbb96e60265214e0aee57ede9e020914a8be62e284b7e24fe68109be",
+        "size": 454382846,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00008-of-00009.parquet",
+      "blobId": "d54c93eb0d110702a3089d30b9179f5dda676a92",
+      "size": 458823491,
+      "lfs": {
+        "sha256": "7ba01a07571c8c88082c9921d40f807803c93122797ed7a8993c0fd2becfbed8",
+        "size": 458823491,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "createdAt": "2024-08-26T15:52:11.000Z",
+  "usedStorage": 9143088191,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

@@ -1,0 +1,11 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/waxal_dataset",
+      "config": "default",
+      "split": "train"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}

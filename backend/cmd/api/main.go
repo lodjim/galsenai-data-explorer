@@ -12,8 +12,13 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/galsenai/galsenai-data-explorer/backend/internal/catalogsync"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/config"
+	"github.com/galsenai/galsenai-data-explorer/backend/internal/db"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/health"
+	"github.com/galsenai/galsenai-data-explorer/backend/internal/hf"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/httpapi"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/logging"
 )
@@ -43,10 +48,11 @@ func run() error {
 		"commit", commit,
 	)
 
-	readiness := health.New(2 * time.Second)
-	// GAL-6 registers a Postgres readiness check here once the database pool exists.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
-	handler := httpapi.NewRouter(httpapi.Options{
+	readiness := health.New(2 * time.Second)
+	routerOpts := httpapi.Options{
 		Logger:         logger,
 		Version:        version,
 		Commit:         commit,
@@ -54,7 +60,44 @@ func run() error {
 		Readiness:      readiness,
 		StartedAt:      time.Now(),
 		ForceHSTS:      cfg.Environment == config.EnvironmentProduction || cfg.Environment == config.EnvironmentStaging,
-	})
+	}
+
+	var syncService *catalogsync.Service
+	if cfg.DatabaseURL != "" {
+		pool, err := pgxpool.New(ctx, cfg.DatabaseURL)
+		if err != nil {
+			return fmt.Errorf("create database pool: %w", err)
+		}
+		defer pool.Close()
+
+		readiness.Register("postgres", pool.Ping)
+
+		queries := db.New(pool)
+		client, err := hf.NewClient(hf.Config{
+			HubBaseURL:    cfg.HF.HubBaseURL,
+			ServerBaseURL: cfg.HF.ServerBaseURL,
+			Token:         cfg.HF.Token,
+			Timeout:       cfg.HF.Timeout,
+			Logger:        logger,
+		})
+		if err != nil {
+			return fmt.Errorf("configure hugging face client: %w", err)
+		}
+		syncService, err = catalogsync.New(catalogsync.Config{
+			Pool:     pool,
+			Queries:  queries,
+			Client:   client,
+			Logger:   logger,
+			Interval: cfg.Sync.Interval,
+		})
+		if err != nil {
+			return fmt.Errorf("configure catalog sync: %w", err)
+		}
+		routerOpts.AdminSessions = httpapi.NewDBAdminSessionStore(queries)
+		routerOpts.Sync = syncService
+	}
+
+	handler := httpapi.NewRouter(routerOpts)
 
 	server := &http.Server{
 		Addr:              cfg.HTTP.Addr,
@@ -65,9 +108,6 @@ func run() error {
 		IdleTimeout:       cfg.HTTP.IdleTimeout,
 		ErrorLog:          slog.NewLogLogger(logger.Handler(), slog.LevelWarn),
 	}
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 
 	serverErr := make(chan error, 1)
 	go func() {
@@ -95,5 +135,12 @@ func run() error {
 		return fmt.Errorf("http server: %w", err)
 	}
 	logger.Info("http server stopped")
+	if syncService != nil {
+		waitCtx, cancelWait := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancelWait()
+		if err := syncService.Wait(waitCtx); err != nil {
+			logger.Warn("active catalog sync did not finish before shutdown", "error", err)
+		}
+	}
 	return nil
 }

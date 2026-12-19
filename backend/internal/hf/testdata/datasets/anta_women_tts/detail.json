@@ -1,0 +1,213 @@
+{
+  "_id": "673626196b9bcac0ea01c416",
+  "id": "galsenai/anta_women_tts",
+  "author": "galsenai",
+  "sha": "87b3b6b8bb21c6ca8140bc6fa3a082b14f9998d7",
+  "lastModified": "2025-11-29T04:04:48.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-to-speech",
+    "language:wo",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:audio",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "arxiv:2104.02516",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tAnta Women TTS\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Description\n\t\n\nThis is a cleaned version of the Wolof TTS dataset by GalsenAI. \nWe extracted the female voice, denoised it and enhanced it with the Resemble Enhance library. \nWe also cleaned up the annotations by removing special characters, emojis, Arabic and Russian characters. \nWe've corrected a few annotation errors, but there are potentially many more to come. \nSome lines and audios judged not qualitative enough have been removed from the… See the full description on the dataset page: https://huggingface.co/datasets/galsenai/anta_women_tts.",
+  "downloads": 305,
+  "likes": 11,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "audio",
+          "dtype": {
+            "audio": {
+              "sampling_rate": 44100
+            }
+          }
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 5938096417.625,
+          "num_examples": 19947
+        }
+      ],
+      "download_size": 4622425790,
+      "dataset_size": 5938096417.625
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ],
+    "license": "cc-by-4.0",
+    "task_categories": [
+      "text-to-speech"
+    ],
+    "language": [
+      "wo"
+    ],
+    "pretty_name": "anta_women_tts",
+    "size_categories": [
+      "10K<n<100K"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "55cab133643a2a73e083373d2106533678d0edd5",
+      "size": 2419
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "375c92bd4e526fa9ff77c60dffc5e9d5a1d92cbe",
+      "size": 2545
+    },
+    {
+      "rfilename": "data/train-00000-of-00012.parquet",
+      "blobId": "cf2b891d0d37fccda81e81fb04422520e5752752",
+      "size": 377229865,
+      "lfs": {
+        "sha256": "d598edfd8aa63fa1dfd44b7e7a634d7962e0f3b96dedd8a97128b105a00e0c3c",
+        "size": 377229865,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00001-of-00012.parquet",
+      "blobId": "7b77c11cf65cf8248d67fd8b9474ca49d4d7aa36",
+      "size": 381370079,
+      "lfs": {
+        "sha256": "f5be30a1ac834a57bb37a84bf6e55d3cc7885e2b6c75efce695068005ec52194",
+        "size": 381370079,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00002-of-00012.parquet",
+      "blobId": "73fcc4a8192b622436b50649f253bf0231181fba",
+      "size": 383200313,
+      "lfs": {
+        "sha256": "f000f1fdb92b309e368902a0a113e9acac21fd2474738edf86ca0a4f11eada9f",
+        "size": 383200313,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00003-of-00012.parquet",
+      "blobId": "6b89109eeea320cceb0506eb13a79e67e0f025e3",
+      "size": 386434601,
+      "lfs": {
+        "sha256": "b754bbd8005c668cdcd2b78037404929ba6632d57173f5cede9daac65226d759",
+        "size": 386434601,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00004-of-00012.parquet",
+      "blobId": "1dbc00df1f2499033cdf267627c12c9f7184f107",
+      "size": 386608575,
+      "lfs": {
+        "sha256": "b2b92fa93871cc4ebfdca8833edd2537a8d18d1c2f67b652d516be4d2442b0ac",
+        "size": 386608575,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00005-of-00012.parquet",
+      "blobId": "d5eaa730b794f4486d4fae3f3bc29f24c0550276",
+      "size": 382516100,
+      "lfs": {
+        "sha256": "626fb951a0a2d61e575f6ecb892706325f48fce0410831eea9f7fb8e2255e9e7",
+        "size": 382516100,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00006-of-00012.parquet",
+      "blobId": "fc3cc9e1155476357009014fed24ee74ee9a84f1",
+      "size": 386749174,
+      "lfs": {
+        "sha256": "73439c2f41e189aa6010657c848aef27c84dc8b5381a27750662790b0466a49b",
+        "size": 386749174,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00007-of-00012.parquet",
+      "blobId": "a610e7c13ac38e96601a4b6e8c3398b1b9ccec95",
+      "size": 393508163,
+      "lfs": {
+        "sha256": "cf7e76cbebf38d32e615ceb7fbe16245d52d1d824762c9782e2f7e46ae93f0ca",
+        "size": 393508163,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00008-of-00012.parquet",
+      "blobId": "329ec4acddc7de5350e127479efe44a99b0de9fc",
+      "size": 382722290,
+      "lfs": {
+        "sha256": "54fdc0a1137ae0846b831fca2824714b6a357f2ca4748baae98585595c959059",
+        "size": 382722290,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00009-of-00012.parquet",
+      "blobId": "ad5e6a74142995071f8a0ed1b94ea881d79df49e",
+      "size": 382752534,
+      "lfs": {
+        "sha256": "2b990be09f559cf6c1388fa5340ebbf0af1198de012a47f930702e5b05ca4580",
+        "size": 382752534,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00010-of-00012.parquet",
+      "blobId": "89498eef9c3a97e9cc1a14dbf3666ed87ddadfff",
+      "size": 401275578,
+      "lfs": {
+        "sha256": "bd1f68135b44c4e7231f95712247b81a85f62ca3caf312060a61401074431c5a",
+        "size": 401275578,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "data/train-00011-of-00012.parquet",
+      "blobId": "beacb90beb5c20b7d0559c59ef8eed11e179310d",
+      "size": 378058518,
+      "lfs": {
+        "sha256": "cc4084144cdb970162d6e42b062cf492ed58cb7fa41ab8f96f1a19d8bb2ed985",
+        "size": 378058518,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "createdAt": "2024-11-14T16:32:25.000Z",
+  "usedStorage": 4622425790,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

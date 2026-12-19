@@ -1,0 +1,16 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/wolof-audio-data",
+      "config": "default",
+      "split": "train"
+    },
+    {
+      "dataset": "galsenai/wolof-audio-data",
+      "config": "default",
+      "split": "test"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}

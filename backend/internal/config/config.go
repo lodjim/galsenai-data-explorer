@@ -33,23 +33,57 @@ type HTTPConfig struct {
 	ShutdownTimeout   time.Duration
 }
 
-// Config is the validated runtime configuration for the API service.
+// HFConfig holds Hugging Face client settings shared by the API and worker.
+type HFConfig struct {
+	Token         string
+	HubBaseURL    string
+	ServerBaseURL string
+	Timeout       time.Duration
+}
+
+// SyncConfig holds catalog sync worker settings.
+type SyncConfig struct {
+	Interval   time.Duration
+	RunOnStart bool
+}
+
+// Config is the validated runtime configuration for a backend service.
 type Config struct {
 	Environment    Environment
 	HTTP           HTTPConfig
 	DatabaseURL    string
 	AllowedOrigins []string
 	LogLevel       slog.Level
+	HF             HFConfig
+	Sync           SyncConfig
 }
 
-// Load reads configuration from the process environment.
+// Load reads API configuration from the process environment.
 func Load() (Config, error) {
 	return load(os.LookupEnv)
+}
+
+// LoadWorker reads worker configuration from the process environment. Unlike
+// the API, the worker always requires DATABASE_URL.
+func LoadWorker() (Config, error) {
+	return loadWorker(os.LookupEnv)
 }
 
 type lookupFunc func(string) (string, bool)
 
 func load(lookup lookupFunc) (Config, error) {
+	return build(lookup, false)
+}
+
+func loadWorker(lookup lookupFunc) (Config, error) {
+	cfg, err := build(lookup, true)
+	if err != nil {
+		return Config{}, err
+	}
+	return cfg, nil
+}
+
+func build(lookup lookupFunc, worker bool) (Config, error) {
 	var problems []string
 	cfg := Config{}
 
@@ -76,9 +110,13 @@ func load(lookup lookupFunc) (Config, error) {
 	}
 
 	cfg.DatabaseURL = value(lookup, "DATABASE_URL", "")
-	requiresDatabase := cfg.Environment == EnvironmentStaging || cfg.Environment == EnvironmentProduction
+	requiresDatabase := worker || cfg.Environment == EnvironmentStaging || cfg.Environment == EnvironmentProduction
 	if requiresDatabase && cfg.DatabaseURL == "" {
-		problems = append(problems, fmt.Sprintf("DATABASE_URL is required when APP_ENV=%s", cfg.Environment))
+		if worker {
+			problems = append(problems, "DATABASE_URL is required for the worker")
+		} else {
+			problems = append(problems, fmt.Sprintf("DATABASE_URL is required when APP_ENV=%s", cfg.Environment))
+		}
 	}
 	if cfg.DatabaseURL != "" {
 		if err := validateDatabaseURL(cfg.DatabaseURL); err != nil {
@@ -86,21 +124,47 @@ func load(lookup lookupFunc) (Config, error) {
 		}
 	}
 
-	cfg.AllowedOrigins = parseOrigins(value(lookup, "ALLOWED_ORIGINS", ""))
-	if len(cfg.AllowedOrigins) == 0 {
-		if requiresDatabase {
-			problems = append(problems, fmt.Sprintf("ALLOWED_ORIGINS is required when APP_ENV=%s", cfg.Environment))
-		} else {
-			cfg.AllowedOrigins = []string{"http://localhost:5173", "http://127.0.0.1:5173"}
+	if !worker {
+		cfg.AllowedOrigins = parseOrigins(value(lookup, "ALLOWED_ORIGINS", ""))
+		if len(cfg.AllowedOrigins) == 0 {
+			if requiresDatabase {
+				problems = append(problems, fmt.Sprintf("ALLOWED_ORIGINS is required when APP_ENV=%s", cfg.Environment))
+			} else {
+				cfg.AllowedOrigins = []string{"http://localhost:5173", "http://127.0.0.1:5173"}
+			}
 		}
-	}
-	for _, origin := range cfg.AllowedOrigins {
-		if err := validateOrigin(origin, requiresDatabase); err != nil {
-			problems = append(problems, fmt.Sprintf("ALLOWED_ORIGINS entry %q is invalid: %v", origin, err))
+		for _, origin := range cfg.AllowedOrigins {
+			if err := validateOrigin(origin, cfg.Environment == EnvironmentStaging || cfg.Environment == EnvironmentProduction); err != nil {
+				problems = append(problems, fmt.Sprintf("ALLOWED_ORIGINS entry %q is invalid: %v", origin, err))
+			}
 		}
 	}
 
 	cfg.LogLevel = parseLogLevel(value(lookup, "LOG_LEVEL", "info"), &problems)
+
+	hubBase := value(lookup, "HF_HUB_BASE_URL", "")
+	if hubBase != "" {
+		if err := validateHTTPURL(hubBase); err != nil {
+			problems = append(problems, fmt.Sprintf("HF_HUB_BASE_URL is invalid: %v", err))
+		}
+	}
+	serverBase := value(lookup, "HF_SERVER_BASE_URL", "")
+	if serverBase != "" {
+		if err := validateHTTPURL(serverBase); err != nil {
+			problems = append(problems, fmt.Sprintf("HF_SERVER_BASE_URL is invalid: %v", err))
+		}
+	}
+	cfg.HF = HFConfig{
+		Token:         value(lookup, "HF_TOKEN", ""),
+		HubBaseURL:    strings.TrimRight(hubBase, "/"),
+		ServerBaseURL: strings.TrimRight(serverBase, "/"),
+		Timeout:       parseDuration(lookup, "HF_TIMEOUT", 10*time.Second, &problems),
+	}
+
+	cfg.Sync = SyncConfig{
+		Interval:   parseDuration(lookup, "SYNC_INTERVAL", 6*time.Hour, &problems),
+		RunOnStart: parseBool(lookup, "SYNC_RUN_ON_START", true, &problems),
+	}
 
 	if len(problems) > 0 {
 		return Config{}, fmt.Errorf("invalid configuration: %s", strings.Join(problems, "; "))
@@ -167,6 +231,39 @@ func validHostname(host string) bool {
 		}
 	}
 	return true
+}
+
+func parseBool(lookup lookupFunc, key string, fallback bool, problems *[]string) bool {
+	raw := strings.ToLower(value(lookup, key, ""))
+	if raw == "" {
+		return fallback
+	}
+	switch raw {
+	case "1", "true", "yes", "on":
+		return true
+	case "0", "false", "no", "off":
+		return false
+	default:
+		*problems = append(*problems, fmt.Sprintf("%s must be a boolean such as true or false (got %q)", key, raw))
+		return fallback
+	}
+}
+
+func validateHTTPURL(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return err
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return fmt.Errorf("scheme must be http or https")
+	}
+	if u.Host == "" {
+		return fmt.Errorf("host is required")
+	}
+	if u.User != nil {
+		return fmt.Errorf("userinfo is not allowed")
+	}
+	return nil
 }
 
 func validateDatabaseURL(raw string) error {

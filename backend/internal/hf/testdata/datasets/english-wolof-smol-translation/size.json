@@ -1,0 +1,39 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/english-wolof-smol-translation",
+      "num_bytes_original_files": 494603,
+      "num_bytes_parquet_files": 494603,
+      "num_bytes_memory": 654239,
+      "num_rows": 7405,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/english-wolof-smol-translation",
+        "config": "default",
+        "num_bytes_original_files": 494603,
+        "num_bytes_parquet_files": 494603,
+        "num_bytes_memory": 654239,
+        "num_rows": 7405,
+        "num_columns": 2,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/english-wolof-smol-translation",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 494603,
+        "num_bytes_memory": 654239,
+        "num_rows": 7405,
+        "num_columns": 2,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

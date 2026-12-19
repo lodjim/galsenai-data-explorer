@@ -1,0 +1,39 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "galsenai/french-wolof-translation",
+      "num_bytes_original_files": 2681408,
+      "num_bytes_parquet_files": 2681408,
+      "num_bytes_memory": 3977283,
+      "num_rows": 17777,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "galsenai/french-wolof-translation",
+        "config": "default",
+        "num_bytes_original_files": 2681408,
+        "num_bytes_parquet_files": 2681408,
+        "num_bytes_memory": 3977283,
+        "num_rows": 17777,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "galsenai/french-wolof-translation",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 2681408,
+        "num_bytes_memory": 3977283,
+        "num_rows": 17777,
+        "num_columns": 3,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

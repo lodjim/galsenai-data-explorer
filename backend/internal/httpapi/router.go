@@ -25,6 +25,10 @@ type Options struct {
 	Readiness      *health.Checker
 	StartedAt      time.Time
 	ForceHSTS      bool
+	// AdminSessions authenticates admin routes from the opaque session cookie.
+	AdminSessions AdminSessionStore
+	// Sync backs the admin catalog sync trigger, status, and history routes.
+	Sync SyncService
 	// Mount exposes the router before it is returned, used by tests and by feature modules
 	// that register additional routes.
 	Mount func(r chi.Router)
@@ -35,6 +39,7 @@ type api struct {
 	commit    string
 	readiness *health.Checker
 	startedAt time.Time
+	sync      SyncService
 }
 
 type healthResponse struct {
@@ -78,6 +83,7 @@ func NewRouter(opts Options) http.Handler {
 		commit:    commit,
 		readiness: readiness,
 		startedAt: startedAt,
+		sync:      opts.Sync,
 	}
 
 	r := chi.NewRouter()
@@ -103,6 +109,12 @@ func NewRouter(opts Options) http.Handler {
 
 	r.Get("/healthz", a.handleHealth)
 	r.Get("/readyz", a.handleReadiness)
+
+	adminAuth := adminAuthMiddleware(opts.AdminSessions, opts.AllowedOrigins)
+	r.With(adminAuth).Post("/api/v1/admin/sync", a.handleTriggerSync)
+	r.With(adminAuth).Get("/api/v1/admin/sync/status", a.handleSyncStatus)
+	r.With(adminAuth).Get("/api/v1/admin/sync/runs", a.handleListSyncRuns)
+	r.With(adminAuth).Post("/api/v1/admin/datasets/{namespace}/{name}/resync", a.handleResyncDataset)
 
 	if opts.Mount != nil {
 		opts.Mount(r)

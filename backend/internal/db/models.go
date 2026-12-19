@@ -243,6 +243,24 @@ type SubmissionEvent struct {
 	CreatedAt    pgtype.Timestamptz `json:"created_at"`
 }
 
+type SyncRun struct {
+	ID           uuid.UUID          `json:"id"`
+	Trigger      string             `json:"trigger"`
+	Status       string             `json:"status"`
+	StartedAt    pgtype.Timestamptz `json:"started_at"`
+	FinishedAt   pgtype.Timestamptz `json:"finished_at"`
+	DurationMs   pgtype.Int8        `json:"duration_ms"`
+	Discovered   int64              `json:"discovered"`
+	Added        int64              `json:"added"`
+	Updated      int64              `json:"updated"`
+	Unchanged    int64              `json:"unchanged"`
+	Hidden       int64              `json:"hidden"`
+	Failed       int64              `json:"failed"`
+	ErrorSummary pgtype.Text        `json:"error_summary"`
+	TargetRepo   string             `json:"target_repo"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+}
+
 type User struct {
 	ID                         uuid.UUID          `json:"id"`
 	Email                      string             `json:"email"`

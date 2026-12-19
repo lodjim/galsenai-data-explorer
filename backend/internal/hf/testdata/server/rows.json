@@ -1,0 +1,51 @@
+{
+  "features": [
+    {
+      "feature_idx": 0,
+      "name": "french",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 1,
+      "name": "wolof",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 2,
+      "name": "sources",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "row_idx": 0,
+      "row": {
+        "french": "Cette lettre doit être légalisée par le Ministère des affaires étrangères équatorien et respecter certaines conditions.\n",
+        "wolof": "Bataaxal bii jëwriñu lu ajju ci mbiru bitim réew bu Ekuwatër moo ko wara wóoral, te dafa wara mengoo ak yenni càkuteef yi.\n",
+        "sources": "flores"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 1,
+      "row": {
+        "french": "« On n’a pas eu le temps de se sauver.\n",
+        "wolof": "\"Amuñu woon benn jot ngir rawal sunu bopp.\n",
+        "sources": "Microsoft Ntrex"
+      },
+      "truncated_cells": []
+    }
+  ],
+  "num_rows_total": 17777,
+  "num_rows_per_page": 100,
+  "partial": false
+}

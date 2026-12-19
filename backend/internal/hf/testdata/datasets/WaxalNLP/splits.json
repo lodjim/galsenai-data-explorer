@@ -1,0 +1,21 @@
+{
+  "splits": [
+    {
+      "dataset": "galsenai/WaxalNLP",
+      "config": "default",
+      "split": "train"
+    },
+    {
+      "dataset": "galsenai/WaxalNLP",
+      "config": "default",
+      "split": "test"
+    },
+    {
+      "dataset": "galsenai/WaxalNLP",
+      "config": "default",
+      "split": "validation"
+    }
+  ],
+  "pending": [],
+  "failed": []
+}
