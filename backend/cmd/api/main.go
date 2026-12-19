@@ -20,6 +20,7 @@ import (
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/db"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/health"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/hf"
+	"github.com/galsenai/galsenai-data-explorer/backend/internal/hfproxy"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/httpapi"
 	"github.com/galsenai/galsenai-data-explorer/backend/internal/logging"
 )
@@ -105,6 +106,15 @@ func run() error {
 		if cfg.IPHashKey == "" {
 			logger.Warn("IP_HASH_KEY is not set; download IP hashes use a random per-process key")
 		}
+		proxyService, err := hfproxy.New(hfproxy.Config{
+			Upstream: client,
+			Catalog:  hfproxy.DBCatalog{Queries: queries},
+			Logger:   logger,
+		})
+		if err != nil {
+			return fmt.Errorf("configure data proxy: %w", err)
+		}
+		routerOpts.Proxy = proxyService
 		routerOpts.AdminSessions = httpapi.NewDBAdminSessionStore(queries)
 		routerOpts.Sync = syncService
 		routerOpts.Catalog = catalogService

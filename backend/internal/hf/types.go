@@ -267,11 +267,40 @@ type SizeSplit struct {
 	EstimatedNumRows     *int64 `json:"estimated_num_rows"`
 }
 
-// FeatureType is the datasets-server feature type object.
+// FeatureType is the datasets-server feature type object. Raw keeps the full
+// upstream object (class names, nested features, struct fields) because the
+// typed fields only cover the common scalar and media cases.
 type FeatureType struct {
 	Type         string          `json:"_type"`
 	DType        json.RawMessage `json:"dtype,omitempty"`
 	SamplingRate int             `json:"sampling_rate,omitempty"`
+	Raw          json.RawMessage `json:"-"`
+}
+
+// UnmarshalJSON decodes the typed fields and keeps the raw object.
+func (f *FeatureType) UnmarshalJSON(data []byte) error {
+	type plain FeatureType
+	var decoded plain
+	trimmed := bytes.TrimSpace(data)
+	// Legacy list features are encoded as a one-element array; struct features
+	// as an object without _type. Neither decodes into the typed fields.
+	if len(trimmed) > 0 && trimmed[0] == '{' {
+		if err := json.Unmarshal(trimmed, &decoded); err != nil {
+			return fmt.Errorf("hf: feature type: %w", err)
+		}
+	}
+	*f = FeatureType(decoded)
+	f.Raw = append(json.RawMessage(nil), trimmed...)
+	return nil
+}
+
+// MarshalJSON re-emits the raw upstream object when present.
+func (f FeatureType) MarshalJSON() ([]byte, error) {
+	if len(f.Raw) > 0 {
+		return f.Raw, nil
+	}
+	type plain FeatureType
+	return json.Marshal(plain(f))
 }
 
 // RowFeature is a feature entry in rows and first-rows responses.

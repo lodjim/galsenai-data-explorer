@@ -31,6 +31,8 @@ type Options struct {
 	Sync SyncService
 	// Catalog backs the public catalog routes; when nil they return 503.
 	Catalog CatalogService
+	// Proxy backs the datasets-server preview routes; when nil they return 503.
+	Proxy DataProxy
 	// Mount exposes the router before it is returned, used by tests and by feature modules
 	// that register additional routes.
 	Mount func(r chi.Router)
@@ -113,6 +115,7 @@ func NewRouter(opts Options) http.Handler {
 	r.Get("/readyz", a.handleReadiness)
 
 	registerCatalogRoutes(r, opts.Catalog)
+	registerProxyRoutes(r, opts.Proxy)
 
 	adminAuth := adminAuthMiddleware(opts.AdminSessions, opts.AllowedOrigins)
 	r.With(adminAuth).Post("/api/v1/admin/sync", a.handleTriggerSync)
