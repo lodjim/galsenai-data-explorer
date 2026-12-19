@@ -332,3 +332,149 @@
       );
   }
 }
+
+/* Dataset card (README) typography. The HTML is sanitized server-side; these
+   rules only style it and keep wide content (tables, code, images) inside the
+   card instead of scrolling the page horizontally on phones. */
+@layer components {
+  .readme {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+
+  .readme > :first-child {
+    margin-top: 0;
+  }
+
+  .readme > :last-child {
+    margin-bottom: 0;
+  }
+
+  .readme :where(h1, h2, h3, h4, h5, h6) {
+    margin: 2em 0 0.6em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    scroll-margin-top: 6rem;
+  }
+
+  .readme h1 {
+    font-size: 1.75rem;
+  }
+
+  .readme h2 {
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.35rem;
+  }
+
+  .readme h3 {
+    font-size: 1.125rem;
+  }
+
+  .readme :where(h4, h5, h6) {
+    font-size: 1rem;
+  }
+
+  .readme :where(p, ul, ol, blockquote, pre, table, details) {
+    margin: 0 0 1em;
+  }
+
+  .readme :where(ul, ol) {
+    padding-left: 1.4em;
+  }
+
+  .readme ul {
+    list-style: disc;
+  }
+
+  .readme ol {
+    list-style: decimal;
+  }
+
+  .readme li + li {
+    margin-top: 0.25em;
+  }
+
+  .readme a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .readme a:hover {
+    text-decoration-color: var(--primary);
+  }
+
+  .readme :where(strong, b) {
+    font-weight: 600;
+  }
+
+  .readme blockquote {
+    padding: 0.25em 1em;
+    border-left: 3px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .readme :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .readme pre {
+    overflow-x: auto;
+    padding: 0.85em 1em;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-wrap: normal;
+  }
+
+  .readme table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    overflow-wrap: normal;
+  }
+
+  .readme :where(th, td) {
+    padding: 0.45em 0.75em;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .readme th {
+    background: var(--muted);
+    font-weight: 600;
+  }
+
+  .readme img {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .readme hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .readme details > summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+}

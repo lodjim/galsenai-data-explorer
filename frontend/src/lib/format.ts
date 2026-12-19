@@ -76,3 +76,49 @@ export function formatDateTime(value: string): string {
 
   return dateTimeFormatter.format(date)
 }
+
+const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"]
+
+/** Formats a byte count with decimal (SI) units, as Hugging Face does. */
+export function formatBytes(value: number | null | undefined): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return "—"
+  }
+
+  if (value < 1000) {
+    return `${Math.max(0, Math.round(value))} B`
+  }
+
+  let unit = 0
+  let size = value
+  while (size >= 1000 && unit < BYTE_UNITS.length - 1) {
+    size /= 1000
+    unit += 1
+  }
+
+  return `${size >= 100 ? Math.round(size) : size.toFixed(1)} ${BYTE_UNITS[unit]}`
+}
+
+const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium" })
+
+export function formatDate(value: string | null | undefined): string {
+  if (!value) {
+    return "—"
+  }
+
+  const date = new Date(value)
+
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date)
+}
+
+const SIZE_CATEGORY_LABELS: Record<string, string> = {
+  lt_1k: "< 1K rows",
+  "1k_10k": "1K–10K rows",
+  "10k_100k": "10K–100K rows",
+  "100k_1m": "100K–1M rows",
+  gt_1m: "> 1M rows",
+}
+
+export function formatSizeCategory(size: string): string {
+  return SIZE_CATEGORY_LABELS[size] ?? size
+}

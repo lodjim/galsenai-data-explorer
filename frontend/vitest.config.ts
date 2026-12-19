@@ -8,6 +8,8 @@ export default defineConfig((env) =>
     defineConfig({
       test: {
         environment: "jsdom",
+        // openapi-fetch builds Request objects, which need an absolute URL in Node.
+        env: { VITE_API_ORIGIN: "http://localhost:3000" },
         setupFiles: ["./src/test/setup.ts"],
         include: ["src/**/*.test.{ts,tsx}"],
         restoreMocks: true,

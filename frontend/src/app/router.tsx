@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router"
 
 import { RouteErrorPage } from "@/app/route-error-page"
 import { AppShell } from "@/components/layout/app-shell"
-import { DatasetPlaceholderPage } from "@/features/catalog/dataset-placeholder-page"
+import { DatasetDetailPage } from "@/features/catalog/dataset-detail-page"
 import { DatasetsPage } from "@/features/catalog/datasets-page"
 import { DesignPage } from "@/features/design/design-page"
 import { HomePage } from "@/features/home/home-page"
@@ -20,8 +20,8 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "datasets", element: <DatasetsPage /> },
       {
-        path: "datasets/:namespace/:name",
-        element: <DatasetPlaceholderPage />,
+        path: "datasets/:namespace/:name/:tab?",
+        element: <DatasetDetailPage />,
       },
       { path: "review", element: <ReviewPage /> },
       { path: "contribute", element: <ContributePage /> },
