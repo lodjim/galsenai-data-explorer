@@ -1,7 +1,8 @@
-.PHONY: help run build test lint fmt vet tidy docker-build \
-	tools migrate-up migrate-down migrate-reset migrate-status seed sqlc
+.PHONY: help run run-worker build test test-integration lint fmt vet tidy docker-build \
+	tools migrate-up migrate-down migrate-reset migrate-status seed sqlc sqlc-check
 
 APP := galsenai-data-explorer-api
+WORKER := galsenai-data-explorer-worker
 BIN_DIR := bin
 TOOLS_DIR := $(BIN_DIR)/tools
 GOOSE ?= $(TOOLS_DIR)/goose
@@ -9,11 +10,13 @@ SQLC ?= $(TOOLS_DIR)/sqlc
 GOOSE_VERSION ?= v3.30.2
 SQLC_VERSION ?= v1.31.1
 DATABASE_URL ?= postgres://galsenai:galsenai@localhost:5432/galsenai?sslmode=disable
+TEST_DATABASE_URL ?= postgres://galsenai:galsenai@localhost:5432/postgres?sslmode=disable
 MIGRATIONS_DIR := migrations
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 LDFLAGS := -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)
-DOCKER_IMAGE ?= galsenai-data-explorer-api:$(VERSION)
+DOCKER_REPO ?= galsenai-data-explorer
+DOCKER_TAG ?= $(VERSION)
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -21,12 +24,19 @@ help: ## Show available targets
 run: ## Run the API locally (development defaults; override env vars as needed)
 	go run -ldflags "$(LDFLAGS)" ./cmd/api
 
-build: ## Build the API binary into bin/
+run-worker: ## Run the catalog sync worker locally (needs DATABASE_URL)
+	DATABASE_URL="$(DATABASE_URL)" go run -ldflags "$(LDFLAGS)" ./cmd/worker
+
+build: ## Build the API and worker binaries into bin/
 	@mkdir -p $(BIN_DIR)
 	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BIN_DIR)/$(APP) ./cmd/api
+	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BIN_DIR)/$(WORKER) ./cmd/worker
 
-test: ## Run unit tests with the race detector
+test: ## Run tests with the race detector (Postgres tests skip unless TEST_DATABASE_URL is set)
 	go test -race -count=1 ./...
+
+test-integration: ## Run all tests including Postgres integration tests against TEST_DATABASE_URL
+	TEST_DATABASE_URL="$(TEST_DATABASE_URL)" go test -race -count=1 ./...
 
 lint: ## Run golangci-lint
 	golangci-lint run ./...
@@ -68,5 +78,12 @@ sqlc: ## Regenerate typed Go query code from db/queries and migrations
 	@test -x "$(SQLC)" || { echo "sqlc not found at $(SQLC). Run 'make tools' or set SQLC=/path/to/sqlc."; exit 1; }
 	"$(SQLC)" generate
 
-docker-build: ## Build the multi-stage API container image
-	docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) -t $(DOCKER_IMAGE) .
+sqlc-check: ## Fail if generated sqlc code is out of date
+	@test -x "$(SQLC)" || { echo "sqlc not found at $(SQLC). Run 'make tools' or set SQLC=/path/to/sqlc."; exit 1; }
+	"$(SQLC)" diff
+
+docker-build: ## Build the api, worker, and migrate container images
+	@for target in api worker migrate; do \
+		docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) \
+			--target $$target -t $(DOCKER_REPO)-$$target:$(DOCKER_TAG) . || exit 1; \
+	done

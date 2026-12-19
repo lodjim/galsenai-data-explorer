@@ -2,6 +2,7 @@
 node_modules/
 dist/
 coverage/
+coverage.out
 backend/bin/
 .vite/
 *.tsbuildinfo

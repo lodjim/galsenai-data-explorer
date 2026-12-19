@@ -42,6 +42,6 @@ No Caddy or worker is required for local development:
 
 ## Not in M0
 
-- Production `Caddyfile`, Compose/Orchestrator manifests, and CI/CD pipeline (later deployment tickets).
+- Production `Caddyfile`, Compose/orchestrator manifests, and the CD (release) pipeline (GAL-38). CI and the local Compose stack live at the repository root (`.github/workflows/ci.yml`, `compose.yaml`).
 - SMTP provider configuration, secret rotation, and full incident runbook.
 - CDN configuration for static assets.

@@ -51,6 +51,7 @@ frontend/
 ├── .env.example
 ├── components.json            # shadcn/ui config (Radix, new-york, stone, Tailwind v4 CSS variables)
 ├── eslint.config.js           # ESLint flat config, zero warnings, no explicit any
+├── vitest.config.ts           # Vitest (jsdom) on top of vite.config.ts; setup in src/test
 ├── index.html
 ├── package.json
 ├── redocly.yaml               # OpenAPI lint config
@@ -77,17 +78,19 @@ The landing page works without authentication. Public reads go through TanStack 
 
 ## Scripts
 
-| Command                | What it does                                             |
-| ---------------------- | -------------------------------------------------------- |
-| `npm run dev`          | Start Vite on `http://localhost:5173` (strict port)      |
-| `npm run build`        | Type-check (`tsc -b`) and build the production bundle    |
-| `npm run preview`      | Serve the production build locally                       |
-| `npm run lint`         | ESLint with `--max-warnings 0`                           |
-| `npm run typecheck`    | TypeScript project references check                      |
-| `npm run format`       | Prettier write with Tailwind class sorting               |
-| `npm run format:check` | Prettier check                                           |
-| `npm run api:validate` | Lint `../backend/api/openapi.yaml` with Redocly          |
-| `npm run api:generate` | Generate `src/api/schema.d.ts` with `openapi-typescript` |
+| Command                 | What it does                                             |
+| ----------------------- | -------------------------------------------------------- |
+| `npm run dev`           | Start Vite on `http://localhost:5173` (strict port)      |
+| `npm run build`         | Type-check (`tsc -b`) and build the production bundle    |
+| `npm run preview`       | Serve the production build locally                       |
+| `npm run lint`          | ESLint with `--max-warnings 0`                           |
+| `npm run typecheck`     | TypeScript project references check                      |
+| `npm run format`        | Prettier write with Tailwind class sorting               |
+| `npm run format:check`  | Prettier check                                           |
+| `npm test`              | Vitest + Testing Library (jsdom); `*.test.ts(x)` in src  |
+| `npm run test:coverage` | Vitest with v8 coverage (`coverage/`)                    |
+| `npm run api:validate`  | Lint `../backend/api/openapi.yaml` with Redocly          |
+| `npm run api:generate`  | Generate `src/api/schema.d.ts` with `openapi-typescript` |
 
 ## API client and contract
 

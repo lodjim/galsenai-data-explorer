@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest"
+
+import {
+  formatCompactNumber,
+  formatDateTime,
+  formatLicense,
+  formatModality,
+  formatNumber,
+  formatTaskLabel,
+} from "./format"
+
+describe("format helpers", () => {
+  it("formats numbers", () => {
+    expect(formatCompactNumber(12_345)).toBe("12.3K")
+    expect(formatNumber(12_345)).toBe("12,345")
+  })
+
+  it("labels known tasks and modalities and passes unknown values through", () => {
+    expect(formatTaskLabel("automatic-speech-recognition")).toBe(
+      "Speech recognition"
+    )
+    expect(formatTaskLabel("fill-mask")).toBe("fill-mask")
+    expect(formatModality("audio")).toBe("Audio")
+    expect(formatModality("3d")).toBe("3d")
+  })
+
+  it("normalizes licenses", () => {
+    expect(formatLicense(" CC-BY-4.0 ")).toBe("CC BY 4.0")
+    expect(formatLicense("gpl-3.0")).toBe("GPL-3.0")
+  })
+
+  it("returns invalid dates unchanged", () => {
+    expect(formatDateTime("not-a-date")).toBe("not-a-date")
+    expect(formatDateTime("2026-01-02T03:04:05Z")).toMatch(/2026/)
+  })
+})
